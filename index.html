@@ -12,7 +12,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="玉降系列卡牌對決遊戲 — 簽契、召獸、組牌對決。免費即玩｜繁中・English・日本語・한국어" />
-<meta property="og:title" content="千契 Pactbound｜玉降 JadeFall" />
+<meta property="og:title" content="JadeFall 系列 — 千契 Pactbound" />
 <meta property="og:description" content="玉降系列卡牌對決遊戲 — 簽契、召獸、組牌對決。免費即玩｜繁中・English・日本語・한국어" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pactbound.dawnstudio.app/" />
@@ -22,10 +22,10 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="千契 Pactbound logo" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="千契 Pactbound｜玉降 JadeFall" />
+<meta name="twitter:title" content="JadeFall 系列 — 千契 Pactbound" />
 <meta name="twitter:description" content="玉降系列卡牌對決遊戲 — 簽契、召獸、組牌對決。免費即玩｜繁中・English・日本語・한국어" />
 <meta name="twitter:image" content="https://pactbound.dawnstudio.app/og.png" />
-<title>玉降千契 — 簽契打牌</title>
+<title>JadeFall 系列 — 千契 Pactbound</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -1013,7 +1013,7 @@ function AN_ecoScreen(tab){var m={packs:"pack_open",coll:"collection",shop:"shop
 function AN_syncOptLabel(){var l=el("anOptLabel");if(l)l.textContent=ANLBL[LANG]||ANLBL.zh;}
 function AN_syncOptToggle(){var t=el("anOptToggle");if(!t)return;var off=false;try{off=localStorage.getItem("dawn-analytics-off")==="1";}catch(e){}t.checked=!off;}
 /* ================= LANGUAGE ================= */
-function applyLang(){var t=T();document.documentElement.lang=LANG==="zh"?"zh-Hant":LANG;document.title=t.title+" — Thousand Pacts";el("logoTitle").textContent=t.title;el("heroTitle").textContent=t.title;el("heroVerb").textContent=t.verb;el("heroDesc").textContent=t.heroDesc;el("dp1n").textContent=enemyName(0);el("dp2n").textContent=enemyName(1);el("dp3n").textContent=enemyName(2);el("dp1d").textContent=t.dp1d;el("dp2d").textContent=t.dp2d;el("dp3d").textContent=t.dp3d;el("btnStart").textContent=t.start;el("howtoBox").innerHTML=t.howto;el("metaBox").innerHTML=t.meta;el("auditBox").innerHTML=t.audit||"";renderSpec();el("btnDeck").textContent=t.deck;el("btnEnd").textContent=t.endTurn;el("btnSkipReward").textContent=t.skip;el("btnAgain").textContent=t.again;el("btnHome").textContent=t.home;el("btnCloseDeck").textContent=t.close;el("deckTitle").textContent=t.myDeck;el("intentLab").textContent=t.intentLab;if(!S)el("runPill").textContent=t.notStarted;Array.prototype.forEach.call(document.querySelectorAll(".langbtn"),function(b){b.classList.toggle("on",b.getAttribute("data-lang")===LANG);});if(S&&el("scr-battle").classList.contains("on"))renderAll();if(S&&S.reward&&el("scr-reward").classList.contains("on"))renderRewardLang();if(S&&S.endState&&el("scr-end").classList.contains("on"))renderEndTexts();if(S)el("runPill").textContent=t.runPill(S.duel+1,S.deckIds.length);}
+function applyLang(){var t=T();document.documentElement.lang=LANG==="zh"?"zh-Hant":LANG;document.title="JadeFall 系列 — "+t.title;el("logoTitle").textContent=t.title;el("heroTitle").textContent=t.title;el("heroVerb").textContent=t.verb;el("heroDesc").textContent=t.heroDesc;el("dp1n").textContent=enemyName(0);el("dp2n").textContent=enemyName(1);el("dp3n").textContent=enemyName(2);el("dp1d").textContent=t.dp1d;el("dp2d").textContent=t.dp2d;el("dp3d").textContent=t.dp3d;el("btnStart").textContent=t.start;el("howtoBox").innerHTML=t.howto;el("metaBox").innerHTML=t.meta;el("auditBox").innerHTML=t.audit||"";renderSpec();el("btnDeck").textContent=t.deck;el("btnEnd").textContent=t.endTurn;el("btnSkipReward").textContent=t.skip;el("btnAgain").textContent=t.again;el("btnHome").textContent=t.home;el("btnCloseDeck").textContent=t.close;el("deckTitle").textContent=t.myDeck;el("intentLab").textContent=t.intentLab;if(!S)el("runPill").textContent=t.notStarted;Array.prototype.forEach.call(document.querySelectorAll(".langbtn"),function(b){b.classList.toggle("on",b.getAttribute("data-lang")===LANG);});if(S&&el("scr-battle").classList.contains("on"))renderAll();if(S&&S.reward&&el("scr-reward").classList.contains("on"))renderRewardLang();if(S&&S.endState&&el("scr-end").classList.contains("on"))renderEndTexts();if(S)el("runPill").textContent=t.runPill(S.duel+1,S.deckIds.length);}
 function setLang(l){var _p=LANG;LANG=l;try{localStorage.setItem("yuqian-lang",l);}catch(e){}applyLang();if(_p!==l)trk("lang_change",{to_lang:(l==="zh"?"zh-Hant":l)});}
 /* ================= WIRING ================= */
 Array.prototype.forEach.call(document.querySelectorAll(".langbtn"),function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});});
