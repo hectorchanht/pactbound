@@ -1568,5 +1568,9 @@ if (window.DA) DA.init({ game: 'pactbound', version: 'pactbound-20261130-an' });
 if (typeof AN_syncOptToggle === 'function') AN_syncOptToggle();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b378318d057440a7a6bae24ecde52416"}'></script>
+<!-- DAWN GAME SETTINGS (遊戲畫面第一法): language, sound, redeem code / tester unlock live behind one ⚙ — shared lib https://dawnstudio.app/lib/dawn-game-settings/v1/, config only here -->
+<script src="https://dawnstudio.app/lib/dawn-game-settings/v1/dawn-game-settings.js"></script>
+<script>if(window.DawnGameSettings)DawnGameSettings.mount({"langKey":"yuqian-lang","reserve":[".topbar"],"sections":[{"key":"lang","sel":"#langBar"}]});</script>
+<!-- /DAWN GAME SETTINGS -->
 </body>
 </html>

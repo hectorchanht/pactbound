@@ -2,6 +2,11 @@
   "name": "pactbound-tests",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node focus-lock.mjs" },
-  "devDependencies": { "playwright": "^1.57.0" }
+  "scripts": {
+    "test": "node focus-lock.mjs",
+    "test:screen-first": "node screen-first.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
 }
