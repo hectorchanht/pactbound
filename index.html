@@ -100,6 +100,7 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 .stage .vs{font-size:18px;color:var(--bronze);align-self:center}
 .fighter{display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;min-width:110px}
 .fighter .fname{font-size:11px;font-weight:900;letter-spacing:.06em;background:var(--panel2);border:1.5px solid var(--ink);padding:1px 8px;border-radius:999px}
+.fighter .fname .pill{line-height:1} /* a 🔥/🛡 tag must not grow the name line: the arena may not shift mid-round (focus lock) */
 .fighter .shadow{width:64px;height:9px;border-radius:50%;background:rgba(0,0,0,.22);margin-top:-4px}
 .breathe{animation:breathe 2.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-4px) scaleY(1.025)}}
