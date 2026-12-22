@@ -48,7 +48,7 @@ if (process.env.FOCUS_LOCK_LIB) {
   await ctx.route(LIB_URL, (r) => r.fulfill({ status: 200, contentType: "application/javascript", body }));
 }
 // no analytics / fonts noise in tests
-await ctx.route(/cloudflareinsights|fonts\.(googleapis|gstatic)/, (r) => r.abort());
+await ctx.route(/cloudflareinsights|posthog|fonts\.(googleapis|gstatic)/, (r) => r.abort());
 const page = await ctx.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));

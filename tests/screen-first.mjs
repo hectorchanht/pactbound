@@ -64,6 +64,7 @@ let fails = 0;
 const check = (cond, msg) => { console.log(`${cond ? "PASS" : "FAIL"}  ${msg}`); if (!cond) fails++; };
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+await ctx.route(/posthog/, (r) => r.abort()); // never send test runs to the live analytics project
 let libServed = null;
 await ctx.route(LIB_URL, async (route) => {
   if (process.env.DGS_LIB) { const body = fs.readFileSync(process.env.DGS_LIB); libServed = body; return route.fulfill({ status: 200, contentType: "text/javascript", body }); }
