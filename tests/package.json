@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node focus-lock.mjs",
-    "test:screen-first": "node screen-first.mjs"
+    "test": "node indexing.test.mjs && node focus-lock.mjs",
+    "test:screen-first": "node screen-first.mjs",
+    "test:indexing": "node indexing.test.mjs"
   },
   "devDependencies": {
     "playwright": "^1.57.0"

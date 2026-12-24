@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pactbound.dawnstudio.app/sitemap.xml
