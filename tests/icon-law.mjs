@@ -83,6 +83,8 @@ try {
     });
     check(`(D) ${lang} combat: battlefield ≥70% of the screen, one HUD bar ≤89 px`, field.share >= 0.7 && field.bars === 1 && field.hud <= 89, JSON.stringify(field));
     check(`(D) ${lang} combat: no stat sits under the ⚙ or runs out of the bar`, field.gear && !field.under && !field.over, JSON.stringify(field));
+    const steady = await page.evaluate(() => { const a = el("arena").getBoundingClientRect().top; window.DawnGameSettingsMounted.adopt(); return { a, b: el("arena").getBoundingClientRect().top, forced: el("hud").style.minHeight }; });
+    check(`(D) ${lang} combat: the ⚙ never makes the HUD grow, so the battlefield does not move mid-round`, steady.a === steady.b && !steady.forced, JSON.stringify(steady));
     await page.click("#intentBox"); check(`(E) ${lang} combat: the keeper's name and next move are one tap away`, (await page.innerText("#foeOverlay")).includes(await page.evaluate(() => enemyName(0)))); await page.click("#btnCloseFoe");
     const cardWords = await page.evaluate(() => [...document.querySelectorAll("#hand .card")].every((b) => b.getAttribute("aria-label").includes(cardName(b.dataset.card))));
     check(`(B) ${lang} combat: each card in hand is named`, cardWords);

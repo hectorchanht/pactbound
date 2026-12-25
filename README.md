@@ -18,7 +18,7 @@ Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
 
 Pins: (i) the shared Dawn focus-lock toggle (`https://dawnstudio.app/lib/dawn-focus-lock/v1/`) sits on the arena's top
 corner (44px hit, 22px icon) and its icon swaps on tap; (ii) while locked nothing under the arena grows, shrinks or scrolls
-mid-round (one fixed-height HUD bar; log, lesson and synergy sentences live in the keeper sheet);
+mid-round (one 56px HUD bar, taller than the ⚙ so the settings lib never grows it; log, lesson and synergy sentences live in the keeper sheet);
 (iii) round start auto-locks, round end releases; (iv) 地獄契 changes keeper 🩸 ×1.6, intent numbers ×1.5, your 🩸 42→36,
 duel-1 ⚡ 4→3 (table `DIFFS` in index.html; `foe(i)` is the only reader of `ENEMIES`).
 

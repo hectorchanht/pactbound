@@ -259,9 +259,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 .startRow{display:flex;gap:10px;padding:0 4px 4px 0}.startRow .bigbtn{flex:1;width:auto}
 .dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .ecobtn{display:grid;place-items:center;min-height:52px;background:var(--panel);border:2px solid var(--ink);color:var(--ink)}
-/* combat: one 44px HUD bar, then the arena to the bottom edge; the hand floats on it */
+/* combat: one 56px HUD bar (taller than the ⚙: the settings lib grows a shorter row a second into the round, which
+   would push the locked arena down), then the arena to the bottom edge; the hand floats on it */
 #scr-battle{position:relative;gap:0}
-.hud{display:flex;align-items:center;gap:4px;height:48px;padding:0 6px;background:var(--panel);border-bottom:2px solid var(--ink);flex:0 0 auto}
+.hud{display:flex;align-items:center;gap:4px;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 6px 0;background:var(--panel);border-bottom:2px solid var(--ink);flex:0 0 auto}
 .stat{display:inline-flex;align-items:center;gap:3px;font-size:14px;white-space:nowrap;flex:1 1 auto;min-width:0}
 .stat.hp{color:var(--hp)}.stat.blk{color:var(--block)}.stat.cap{color:var(--ink2)}.stat .num{color:var(--ink)}
 .burnMark{display:inline-flex;align-items:center;color:var(--bronze)}
