@@ -183,7 +183,8 @@ try {
     S.hand.push("discover_pact"); playCard("discover_pact"); await __wait(400);
     const ch = [...document.querySelectorAll("#discoverChoices .card")].map((b) => b.getAttribute("data-card"));
     const open = document.querySelector("#discoverOverlay.on") !== null;
-    document.querySelector("#discoverChoices .card").click();
+    document.querySelector("#discoverChoices .card").click(); el("btnDetailPlay").click(); // a tap reads the card, the button takes it
+   
     o.disc = { open, ch, hand: S.hand.slice(), closed: document.querySelector("#discoverOverlay.on") === null };
     return o;
   });

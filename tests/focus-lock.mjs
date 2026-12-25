@@ -59,7 +59,7 @@ try {
   await page.reload({ waitUntil: "load" });
 
   // ---------- (iv) difficulty: picker on the start screen, top tier changes concrete numbers
-  const picker = await page.$$eval(".diffbtn", (bs) => bs.map((b) => ({ d: b.dataset.diff, on: b.getAttribute("aria-checked"), h: b.getBoundingClientRect().height, txt: b.textContent })));
+  const picker = await page.$$eval(".diffbtn", (bs) => bs.map((b) => ({ d: b.dataset.diff, on: b.getAttribute("aria-checked"), h: b.getBoundingClientRect().height, txt: b.getAttribute("aria-label") || b.textContent })));
   check("(iv) difficulty picker has 3 tiers incl. hell, normal preselected", picker.length === 3 && picker.some((p) => p.d === "hell") && picker.find((p) => p.d === "normal")?.on === "true", JSON.stringify(picker.map((p) => p.d + ":" + p.on)));
   check("(iv) difficulty buttons >=44px tall", picker.length === 3 && picker.every((p) => p.h >= 44), picker.map((p) => p.h).join(","));
   const vis = await page.evaluate(() => { const b = document.querySelector('.diffbtn[data-diff="hell"]'); if (!b) return null; b.scrollIntoView({ block: "center" }); const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { h: r.height, hit: !!hit && b.contains(hit) }; });

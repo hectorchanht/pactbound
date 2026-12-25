@@ -129,12 +129,12 @@ try {
     if (how === "lang") { setLang("en"); r.cards = [...document.querySelectorAll("#choices .card")].map((b) => b.dataset.card); r.best = document.querySelectorAll("#choices .bestTag").length; }
     if (how === "skipAnim") { el("btnSkipCeremony").click(); r.revealed = document.querySelectorAll("#choices .card.reveal").length; r.best = document.querySelectorAll("#choices .bestTag").length; r.hidden = el("btnSkipCeremony").style.display === "none"; }
     const btn = document.querySelector("#choices .card"), id = btn.dataset.card, own0 = ES.col[id] || 0, copies0 = countInDeck(S.deckIds, id);
-    if (how === "skip") el("btnSkipReward").click(); else { btn.click(); btn.click(); }
+    if (how === "skip") el("btnSkipReward").click(); else { btn.click(); r.read = el("cardOverlay").classList.contains("on") && S.deckIds.length === r.deck0; el("btnDetailPlay").click(); btn.click(); el("btnDetailPlay").click(); }
     r.own = (ES.col[id] || 0) - own0; r.copies = countInDeck(S.deckIds, id) - copies0; r.deck = S.deckIds.length - r.deck0; r.duel = S.duel; r.over = S.over; r.battle = el("scr-battle").classList.contains("on");
     r.saved = (JSON.parse(localStorage.getItem(ECO_KEY)).col[id] || 0) - own0; r.inPlay = S.hand.length + S.drawPile.length === S.deckIds.length; setLang("zh"); return r;
   }, how);
   const rp = await reward("pick"), rl = await reward("lang"), rs = await reward("skip"), ra = await reward("skipAnim");
-  const one = (r) => r.on && r.deck === 1 && r.copies === 1 && r.own === 1 && r.saved === 1 && r.duel === 1 && !r.over && r.battle && r.inPlay;
+  const one = (r) => r.read !== false && r.on && r.deck === 1 && r.copies === 1 && r.own === 1 && r.saved === 1 && r.duel === 1 && !r.over && r.battle && r.inPlay;
   check("(T) a reward pick adds one copy to the run deck and the saved collection, then starts duel 2; a double tap adds no more", one(rp), JSON.stringify(rp));
   check("(T) switching language on the reward screen keeps the same picks, and a pick still counts once", one(rl) && rl.cards.join() === rl.picks.join() && rl.best === 1, JSON.stringify(rl));
   check("(T) skipping the reward adds nothing and still starts duel 2", rs.deck === 0 && rs.own === 0 && rs.duel === 1 && rs.battle, JSON.stringify(rs));
