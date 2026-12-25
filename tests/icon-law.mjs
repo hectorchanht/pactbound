@@ -31,7 +31,7 @@ const check = (name, ok, detail = "") => { console.log(`${ok ? "ok  " : "FAIL"} 
 const look = (root) => {
   const R = document.querySelector(root), out = { words: [], titles: [], unnamed: [], cut: [], svg: R.querySelectorAll("svg").length };
   const wide = (t) => [...t].reduce((n, c) => n + (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(c) ? 2 : 1), 0);
-  const hid = (e) => !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || !!e.closest(".sr");
+  const hid = (e) => !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || !!e.closest(".sr,[data-design-lint~=skip]");
   const w = document.createTreeWalker(R, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) {
     const e = n.parentElement, t = n.textContent.replace(/\s+/g, " ").trim(); if (!t || hid(e) || !/\p{L}/u.test(t)) continue;

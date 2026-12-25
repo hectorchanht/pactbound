@@ -33,7 +33,8 @@ button in its detail view.
   `gn(id, number)`. A new sign goes into the lib first; no emoji as an icon, no private SVG icon.
 - Element and pack type = badge at the icon corner; rarity = frame (grey square, blue rounded, purple double, gold).
 - 契金 has one coin sign and sits at the right end of every shop row. A US$ price never carries the coin sign, so the two
-  bundles are `.bundleRow`, not `.shopItem`.
+  bundles are `.bundleRow`, not `.shopItem`. "US$" is the one word kept on a surface (`data-design-lint="skip"`): it is
+  real money and a bare $ reads as HK$ in Hong Kong.
 - Use `say(id, words, html)` for anything whose face is a sign, so the words are never lost.
 
     node tests/icon-law.mjs        # 4 languages at 320x640; fails on the build before the law
