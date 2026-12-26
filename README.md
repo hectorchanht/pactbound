@@ -39,3 +39,12 @@ button in its detail view.
 
     node tests/icon-law.mjs        # 4 languages at 320x640; fails on the build before the law
     node ~/agent-board/tools/design-lint/lint.js games --only pactbound   # fleet rules T33-T35 on the live game
+
+## Buttons (conv-676, 2026-12-26)
+
+    node tests/buttons.mjs         # also --url <live> , --shots <dir>, --dump <json> to compare two builds
+
+One button source: the block marked `BUTTONS` in index.html. A button wears `.btn` plus a variant (`primary`, `raised`,
+`solid`, `quiet`, `accent`, `danger`; `atk` / `grd` / `sp` for the keeper's move). `.sqbtn`, `.bigbtn`, `.xbtn` and the like
+only size and place it. The test fails on button paint outside that block, on a `<button>` without `.btn` that is not a
+named game piece, and on a button with neither a fill nor a border you can see at 320px (light and dark).

@@ -49,6 +49,30 @@
 *{box-sizing:border-box} html,body{margin:0;padding:0;height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
 button{font-family:inherit;min-height:44px;cursor:pointer}
+/* === BUTTONS: the one button source (conv-676, fleet lint T36). A button wears .btn plus a variant for its look; its own
+   class (.sqbtn, .bigbtn, .xbtn …) only sizes and places it. Never paint a button anywhere else (tests/buttons.mjs). */
+.btn{background:var(--panel);color:var(--ink);border:2px solid var(--ink)}
+.btn.raised{background:var(--panel2)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.danger{background:#a93226;color:#fff}
+.btn.accent{color:var(--bronze)}
+.btn.accent:disabled{border-color:var(--line)}
+.btn.accent.ready{background:var(--greenbg);border-color:var(--jade)}
+.btn.primary{background:var(--jade);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn.primary:active{box-shadow:2px 2px 0 var(--ink)}
+@media (prefers-color-scheme:dark){.btn.primary{color:#10201a}}
+.btn.primary.off{background:var(--panel);color:var(--ink2)}
+/* quiet = one choice of several; the chosen or open one stands out */
+.btn.quiet{color:var(--ink2);border-color:var(--line)}
+.btn.quiet.on{background:var(--ink);color:var(--bg);border-color:var(--gold)} /* gold: the settings sheet is dark in both themes */
+.btn.quiet[aria-expanded=true]{color:var(--ink);border-color:var(--ink)}
+.btn.quiet[aria-checked=true]{background:var(--greenbg);color:var(--jade);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn.quiet[data-diff=hell][aria-checked=true]{background:#a93226;color:#fff}
+/* the keeper's next move: attack, guard, special */
+.btn.atk{background:var(--redbg);color:var(--hp);border-color:var(--red)}
+.btn.grd{background:var(--bluebg);color:var(--block);border-color:var(--block)}
+.btn.sp{background:var(--panel2);color:var(--bronze);border-color:var(--gold)}
+/* === end of the button source === */
 .pix{font-family:"DotGothic16","Noto Sans TC",monospace}
 .wrap{max-width:560px;margin:0 auto;padding:6px 10px 10px;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .pill{display:inline-flex;align-items:center;gap:4px;font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px;border:2px solid var(--ink);line-height:1.25;white-space:nowrap}
@@ -57,16 +81,15 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 .pill.jade{background:var(--greenbg);color:var(--jade)} .pill.dim{background:var(--panel);color:var(--ink2);border-color:var(--stone)}
 .pill.dmg{background:var(--red);color:#fff;border-color:var(--ink)}
 .langbar{display:flex;gap:4px;flex-wrap:wrap}
-.langbtn{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;background:var(--panel);color:var(--ink2);border:2px solid var(--line);border-radius:999px}
-.langbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.langbtn{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:999px}
 .anToggle{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;background:var(--panel);color:var(--ink2);border:2px solid var(--line);border-radius:999px;cursor:pointer}
 .anToggle input{width:18px;height:18px;margin:0;accent-color:var(--jade);cursor:pointer;flex:0 0 auto}
 .screen{display:none;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;overflow:hidden} .screen.on{display:flex}
 .hero{background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 12px;text-align:center}
 .hero h1{font-family:"Noto Serif TC",serif;font-size:34px;margin:2px 0;letter-spacing:.08em;line-height:1.1}
-.bigbtn{background:var(--jade);color:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:17px;font-weight:900;padding:11px 14px;letter-spacing:.08em;width:100%;flex:0 0 auto}
-.bigbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-.ghostbtn{background:var(--panel);color:var(--ink);border:2px solid var(--ink);font-weight:700;padding:8px 12px;font-size:13px;flex:0 0 auto}
+.bigbtn{font-size:17px;font-weight:900;padding:11px 14px;letter-spacing:.08em;width:100%;flex:0 0 auto}
+.bigbtn:active{transform:translate(2px,2px)}
+.ghostbtn{font-weight:700;padding:8px 12px;font-size:13px;flex:0 0 auto}
 .howto{background:var(--panel);border:2px dashed var(--stone);padding:8px 11px;font-size:12px;line-height:1.65;color:var(--ink2)}
 .howto b{color:var(--ink)}
 .meta{background:var(--panel);border:2px solid var(--line);padding:8px 11px;font-size:11.5px;line-height:1.6;color:var(--ink2)}
@@ -108,7 +131,7 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 @keyframes fanIn{from{transform:translateX(-50%) translateY(46px) scale(.86);opacity:.4}to{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
 .hand.expanded .card.focused{transform:rotate(0deg) translateY(-12px) scale(1.14);z-index:6;box-shadow:0 10px 22px var(--shadow),4px 4px 0 var(--ink);outline:3px solid var(--gold)}
 .hand.expanded .card.dimmed{opacity:.72}
-.handCloseBtn{position:fixed;right:10px;bottom:auto;z-index:28;display:none;background:var(--ink);color:var(--bg);border:2px solid var(--ink);font-weight:900;padding:7px 13px;font-size:13px;border-radius:999px}
+.handCloseBtn{position:fixed;right:10px;bottom:auto;z-index:28;display:none;font-weight:900;padding:7px 13px;font-size:13px;border-radius:999px}
 body.hand-open .handCloseBtn{display:grid;place-items:center}
 #cardOverlay{z-index:32}
 .card:active{transform:translateY(-4px)}
@@ -232,7 +255,7 @@ svg{flex:none;display:block}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:2px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--panel2);font-size:14px;color:var(--ink)}
 .chip.gold{color:var(--bronze)}.chip.jade{color:var(--jade)}.chip.hp,.chip.atk{color:var(--hp)}.chip.blk{color:var(--block)}
-.sqbtn{min-width:52px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--panel);color:var(--ink);border:2px solid var(--ink);font-size:16px;padding:6px 10px;flex:0 0 auto}
+.sqbtn{min-width:52px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:16px;padding:6px 10px;flex:0 0 auto}
 .sqbtn.wide{flex:1}
 .sqbtn:active,.cornerBtn:active,.ecobtn:active{transform:translateY(2px)}
 .bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
@@ -250,15 +273,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 .dpArt{display:block}.dpArt .sprite{width:64px;height:64px}
 .dpHp{display:inline-flex;align-items:center;gap:4px;font-size:16px;color:var(--hp)}
 .diffpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.diffbtn{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--panel2);border:2px solid var(--line);color:var(--ink2);padding:9px 4px}
+.diffbtn{display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 4px}
 .diffbtn>span{display:flex;color:var(--gold)}
 .diffbtn small{display:grid;gap:4px;font-size:13px}.diffbtn small span{display:flex;align-items:center;gap:5px}
-.diffbtn[aria-checked=true]{border-color:var(--ink);background:var(--greenbg);color:var(--jade);box-shadow:3px 3px 0 var(--ink)}
 .diffbtn[aria-checked=true]>span{color:var(--bronze)}
-.diffbtn[data-diff=hell][aria-checked=true]{background:#a93226;color:#fff}.diffbtn[data-diff=hell][aria-checked=true]>span{color:#ffd76a}
+.diffbtn[data-diff=hell][aria-checked=true]>span{color:#ffd76a}
 .startRow{display:flex;gap:10px;padding:0 4px 4px 0}.startRow .bigbtn{flex:1;width:auto}
 .dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.ecobtn{display:grid;place-items:center;min-height:52px;background:var(--panel);border:2px solid var(--ink);color:var(--ink)}
+.ecobtn{display:grid;place-items:center;min-height:52px}
 /* combat: one 56px HUD bar (taller than the ⚙: the settings lib grows a shorter row a second into the round, which
    would push the locked arena down), then the arena to the bottom edge; the hand floats on it */
 #scr-battle{position:relative;gap:0}
@@ -269,8 +291,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 .orb{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);background:var(--energy);display:inline-block;flex:none}
 .arena{position:relative;overflow:hidden;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--panel);padding:6px 8px 116px}
 .infoChip{position:absolute;top:6px;left:6px;z-index:4;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:44px;height:44px;padding:0 7px;background:var(--panel2);color:var(--jade);border:2px solid var(--ink);font-size:12px}
-.intent{align-self:center;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;min-width:84px;padding:0 10px;background:var(--panel2);border:2px solid var(--ink);color:var(--ink);font-size:19px;z-index:4;flex:0 0 auto}
-.intent.atk{border-color:var(--red);background:var(--redbg);color:var(--hp)}.intent.grd{border-color:var(--block);background:var(--bluebg);color:var(--block)}.intent.sp{border-color:var(--gold);background:var(--panel2);color:var(--bronze)}
+.intent{align-self:center;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;min-width:84px;padding:0 10px;font-size:19px;z-index:4;flex:0 0 auto}
 .hpbar{height:20px;border:2px solid var(--ink);background:var(--panel2);position:relative;margin-top:8px;flex:0 0 auto}
 .hpbar i{position:absolute;inset:0;background:var(--hp);opacity:.45;transform-origin:left;transition:transform .35s}
 .hpbar em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px;font-style:normal;font-size:13px;color:var(--ink)}
@@ -292,9 +313,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 .atkbar{display:none;position:absolute;left:8px;right:8px;bottom:112px;z-index:5;align-items:center;gap:8px;padding:6px 8px;background:var(--panel2);border:2px solid var(--red)}
 .atkbar.on{display:flex}
 .pvIcons{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px}.pvArt .sprite{width:34px;height:34px}.pvHit{display:inline-flex;align-items:center;gap:2px;color:var(--hp)}
-.atkbar button{display:grid;place-items:center;width:48px;min-height:44px;border:2px solid var(--ink);flex:none}#btnAtkYes{background:#a93226;color:#fff}#btnAtkNo{background:var(--panel);color:var(--ink)}
-.cornerBtn{position:absolute;bottom:12px;z-index:4;width:54px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid var(--ink);font-size:14px;padding:0}
-.deckbtn{left:6px;background:var(--panel2);color:var(--ink)}.endbtn{right:6px;background:var(--ink);color:var(--bg)}.endbtn:disabled{opacity:.4}
+.atkbar button{display:grid;place-items:center;width:48px;min-height:44px;flex:none}
+.cornerBtn{position:absolute;bottom:12px;z-index:4;width:54px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;padding:0}
+.deckbtn{left:6px}.endbtn{right:6px}.endbtn:disabled{opacity:.4}
 .handShell{position:absolute;left:62px;right:62px;bottom:0;height:108px;z-index:3;pointer-events:none;flex:none;display:block}
 body.hand-open .handShell{z-index:26}
 .hand{height:100%;min-height:0}
@@ -340,26 +361,26 @@ body.hand-open .handShell{z-index:26}
 /* sheets */
 .sheetHead{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex:0 0 auto}.sheetHead h2,.sheetHead h3{flex:1;min-width:0;margin:0;font-family:"Noto Serif TC",serif;font-size:20px;white-space:nowrap}
 .sheetHead h3{white-space:normal}
-.xbtn{display:grid;place-items:center;width:44px;height:44px;background:var(--panel2);color:var(--ink);border:2px solid var(--ink);padding:0;flex:none}
+.xbtn{display:grid;place-items:center;width:44px;height:44px;padding:0;flex:none}
 .infoBody{font-size:14px;line-height:1.65;color:var(--ink2)}.infoBody b,.infoBody h4{color:var(--ink)}.infoBody ul{padding-left:18px;margin:6px 0}.infoBody .howto,.infoBody .meta{margin-top:10px}
 .infoLine{margin:8px 0;font-size:14px;line-height:1.55}.infoLine:empty{display:none}
 .coach{background:var(--greenbg);padding:8px 10px;font-size:14px;line-height:1.5;margin:8px 0}
 .ecoSheet{height:90dvh;padding:10px}
 .ecoTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;flex:0 0 auto}
 .ecoTab{display:grid;place-items:center;min-height:46px;background:var(--panel2);border:2px solid var(--line);color:var(--ink2)}.ecoTab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.moreRow{display:flex;gap:8px;margin:12px 0 8px}.moreBtn{flex:1;display:grid;place-items:center;background:var(--panel);border:2px solid var(--line);color:var(--ink2)}.moreBtn[aria-expanded=true]{border-color:var(--ink);color:var(--ink)}
+.moreRow{display:flex;gap:8px;margin:12px 0 8px}.moreBtn{flex:1;display:grid;place-items:center}
 .more{font-size:13px;line-height:1.6;margin-bottom:10px}.more h4{margin:8px 0 4px;font-size:14px}
 .shopItem{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:4px 6px 4px 12px;margin:6px 0;background:var(--panel2);border:2px solid var(--line)}
 .itFace{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--ink2)}.itFace .num{color:var(--ink)}
-.pr{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:92px;font-size:16px;background:var(--panel);color:var(--bronze);border:2px solid var(--ink)}.pr .num{color:var(--ink)}
-.pr:disabled{border-color:var(--line)}.pr:disabled .num{color:var(--ink2)}.pr.ready{background:var(--greenbg);border-color:var(--jade)}
+.pr{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:92px;font-size:16px}.pr .num{color:var(--ink)}
+.pr:disabled .num{color:var(--ink2)}
 .pkSign{position:relative;display:inline-grid;color:var(--ink2)}
 .bundleRow{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:6px 10px 6px 12px;margin:6px 0;background:var(--greenbg);color:var(--jade);border:2px solid var(--jade)}
 .bFace{flex:1;display:flex;align-items:center;gap:4px;font-size:14px;color:var(--ink2)}.bFace .num{color:var(--ink);margin-right:3px}.bPrice{font-family:var(--mono);font-weight:900;font-size:17px;color:var(--ink)}
 .bundleRow.bought{background:var(--panel2);border-color:var(--line);color:var(--ink2)}
 .bundleBox{padding:4px 4px 10px}.bundleBox .bigbtn{font-size:15px;margin-top:8px}.legPick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .packPick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.packPick button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:var(--panel2);border:2px solid var(--line);color:var(--ink);font-size:18px}.packPick button.on{border-color:var(--ink);background:var(--greenbg)}
-.packActs{display:flex;gap:8px;margin:10px 4px 12px 0}.packActs .bigbtn{flex:1;width:auto}.packActs .bigbtn.off{background:var(--panel);color:var(--ink2);animation:none}.packActs .sqbtn{color:var(--bronze)}.packActs .sqbtn .num{color:var(--ink)}
+.packActs{display:flex;gap:8px;margin:10px 4px 12px 0}.packActs .bigbtn{flex:1;width:auto}.packActs .bigbtn.off{animation:none}.packActs .sqbtn .num{color:var(--ink)}
 .pityLine{display:flex;align-items:center;gap:8px;margin:10px 0;color:var(--ink2);font-size:14px}.pityLine .pityBar{flex:1}
 .pityBar{height:12px;border:2px solid var(--ink);background:var(--panel2);position:relative}.pityBar i{position:absolute;inset:0;background:var(--gold);transform-origin:left}.pityBar.rar-epic,.pityBar.rar-legendary{border:2px solid var(--ink)!important;border-radius:0;box-shadow:none}.pityBar.rar-epic i{background:var(--rEpic)}.pityBar.gold i{background:var(--gold)}.pityBar.purp i{background:var(--rEpic)}.pityRow{margin:8px 0}
 .rvHead,.rvSum,.sumRow{display:flex;align-items:center;justify-content:center;gap:7px;font-size:18px;margin:8px 0;color:var(--ink2)}.sumRow .num,.rvHead .num,.rvSum .num{color:var(--ink)}.sumRow.bad{color:var(--hp)}
@@ -369,7 +390,7 @@ body.hand-open .handShell{z-index:26}
 .collGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:14px 10px;padding:8px 6px}
 .collCell{display:flex;flex-direction:column;align-items:center;gap:6px}.collCell.unowned .art{filter:grayscale(1);opacity:.5}
 .collCell>button:last-child{width:100%;display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;background:var(--jade);color:#fff;border:2px solid var(--ink)}.collCell>button:last-child:disabled{background:var(--panel);color:var(--ink2);border-color:var(--line)}
-@media (prefers-color-scheme:dark){.collCell>button:last-child:not(:disabled),.bigbtn:not(.off){color:#10201a}}
+@media (prefers-color-scheme:dark){.collCell>button:last-child:not(:disabled){color:#10201a}}
 .seeCard{position:relative;display:grid;place-items:center;width:64px;height:64px;padding:0;background:var(--card);border:2px solid var(--rCommon);color:var(--ink)}
 .own{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2)}
 .deckRow{display:flex;align-items:center;gap:8px;padding:9px 6px;border-bottom:1px solid var(--line)}.deckRow.unowned .art{filter:grayscale(1);opacity:.5}.deckRow .seeCard{width:54px;height:54px;margin-left:4px;flex:none}
@@ -384,7 +405,7 @@ body.hand-open .handShell{z-index:26}
 <div class="wrap">
   <div class="topbar" id="walletBar">
     <div class="langbar" id="langBar" role="group" aria-label="Language">
-      <button class="langbtn" data-lang="zh">繁體中文</button><button class="langbtn" data-lang="en">English</button><button class="langbtn" data-lang="ja">日本語</button><button class="langbtn" data-lang="ko">한국어</button>
+      <button class="btn quiet langbtn" data-lang="zh">繁體中文</button><button class="btn quiet langbtn" data-lang="en">English</button><button class="btn quiet langbtn" data-lang="ja">日本語</button><button class="btn quiet langbtn" data-lang="ko">한국어</button>
     </div>
     <label class="anToggle"><input type="checkbox" id="anOptToggle" checked><span id="anOptLabel">分享匿名遊玩數據</span></label>
     <span class="chip gold" id="wGold"></span>
@@ -401,20 +422,20 @@ body.hand-open .handShell{z-index:26}
         <div class="dp" id="dp3" role="img"><span class="dpArt"></span><span class="dpHp" id="dp3d"></span></div>
       </div>
       <div class="diffpick" id="diffPick" role="radiogroup">
-        <button type="button" class="diffbtn" role="radio" data-diff="normal"><span></span><small></small></button>
-        <button type="button" class="diffbtn" role="radio" data-diff="blood"><span></span><small></small></button>
-        <button type="button" class="diffbtn" role="radio" data-diff="hell"><span></span><small></small></button>
+        <button type="button" class="btn quiet raised diffbtn" role="radio" data-diff="normal"><span></span><small></small></button>
+        <button type="button" class="btn quiet raised diffbtn" role="radio" data-diff="blood"><span></span><small></small></button>
+        <button type="button" class="btn quiet raised diffbtn" role="radio" data-diff="hell"><span></span><small></small></button>
       </div>
     </div>
     <div class="startRow">
-      <button class="sqbtn" id="btnInfo" type="button"></button>
-      <button class="bigbtn" id="btnStart" type="button"></button>
+      <button class="btn sqbtn" id="btnInfo" type="button"></button>
+      <button class="btn primary bigbtn" id="btnStart" type="button"></button>
     </div>
     <div class="dock">
-      <button class="ecobtn" id="btnEcoPacks" data-eco="packs" type="button"></button>
-      <button class="ecobtn" id="btnEcoColl" data-eco="coll" type="button"></button>
-      <button class="ecobtn" id="btnEcoShop" data-eco="shop" type="button"></button>
-      <button class="ecobtn" id="btnEcoDeck" data-eco="deck" type="button"></button>
+      <button class="btn ecobtn" id="btnEcoPacks" data-eco="packs" type="button"></button>
+      <button class="btn ecobtn" id="btnEcoColl" data-eco="coll" type="button"></button>
+      <button class="btn ecobtn" id="btnEcoShop" data-eco="shop" type="button"></button>
+      <button class="btn ecobtn" id="btnEcoDeck" data-eco="deck" type="button"></button>
     </div>
   </section>
 
@@ -428,16 +449,16 @@ body.hand-open .handShell{z-index:26}
     </div>
     <div class="arena" id="arena">
       <button class="infoChip" id="coachBar" type="button"></button>
-      <button class="intent atk" id="intentBox" type="button"></button>
+      <button class="btn intent atk" id="intentBox" type="button"></button>
       <div class="hpbar"><i id="eHpFill"></i><em id="eHpText"></em></div>
       <div class="statusrow" id="eStatus"></div>
       <div class="synLive" id="synLive"></div>
       <div class="spritebox" id="spriteBox"></div>
     </div>
-    <div class="atkbar" id="atkBar"><span class="pvIcons" id="atkIcons" aria-hidden="true"></span><span class="sr" id="atkText" aria-live="polite"></span><button id="btnAtkYes" type="button"></button><button id="btnAtkNo" type="button"></button></div>
-    <button class="cornerBtn deckbtn" id="btnDeck" type="button"></button>
+    <div class="atkbar" id="atkBar"><span class="pvIcons" id="atkIcons" aria-hidden="true"></span><span class="sr" id="atkText" aria-live="polite"></span><button class="btn danger" id="btnAtkYes" type="button"></button><button class="btn" id="btnAtkNo" type="button"></button></div>
+    <button class="btn raised cornerBtn deckbtn" id="btnDeck" type="button"></button>
     <div class="handShell" id="handShell"><div class="hand collapsed" id="hand"></div></div>
-    <button class="cornerBtn endbtn" id="btnEnd" type="button"></button>
+    <button class="btn solid cornerBtn endbtn" id="btnEnd" type="button"></button>
     <div class="sr" id="log" aria-live="polite"></div>
   </section>
 
@@ -449,8 +470,8 @@ body.hand-open .handShell{z-index:26}
     </div>
     <div class="choices" id="choices"></div>
     <div class="rewardBtns">
-      <button class="sqbtn" id="btnSkipCeremony" type="button" style="display:none"></button>
-      <button class="sqbtn wide" id="btnSkipReward" type="button"></button>
+      <button class="btn sqbtn" id="btnSkipCeremony" type="button" style="display:none"></button>
+      <button class="btn sqbtn wide" id="btnSkipReward" type="button"></button>
     </div>
   </section>
 
@@ -459,18 +480,18 @@ body.hand-open .handShell{z-index:26}
       <div class="endWord" id="endWord" aria-hidden="true"></div>
       <h2 id="endTitle">千契封王</h2>
       <div class="stats" id="endStats"></div>
-      <button class="sqbtn" id="btnEndInfo" type="button" aria-expanded="false" aria-controls="endText"></button>
+      <button class="btn sqbtn" id="btnEndInfo" type="button" aria-expanded="false" aria-controls="endText"></button>
       <p id="endText" hidden></p>
     </div>
     <div class="startRow">
-      <button class="sqbtn" id="btnHome" type="button"></button>
-      <button class="bigbtn" id="btnAgain" type="button"></button>
+      <button class="btn sqbtn" id="btnHome" type="button"></button>
+      <button class="btn primary bigbtn" id="btnAgain" type="button"></button>
     </div>
   </section>
 </div>
 
 <div class="handBackdrop" id="handBackdrop"></div>
-<button class="handCloseBtn" id="btnCollapseHand" type="button"></button>
+<button class="btn solid handCloseBtn" id="btnCollapseHand" type="button"></button>
 
 <div class="overlay" id="cardOverlay">
   <div class="sheet">
@@ -478,22 +499,22 @@ body.hand-open .handShell{z-index:26}
     <div class="detailCard" id="detailCard"></div>
     <p class="small" id="detailText" style="margin-top:9px;line-height:1.6"></p>
     <div style="display:flex;gap:8px;margin-top:10px">
-      <button class="bigbtn" id="btnDetailPlay" style="flex:1"></button>
-      <button class="ghostbtn" id="btnCloseDetail"></button>
+      <button class="btn primary bigbtn" id="btnDetailPlay" style="flex:1"></button>
+      <button class="btn ghostbtn" id="btnCloseDetail"></button>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="infoOverlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
-    <div class="sheetHead"><h3 id="infoTitle"></h3><button class="xbtn" id="btnCloseInfo" type="button"></button></div>
+    <div class="sheetHead"><h3 id="infoTitle"></h3><button class="btn raised xbtn" id="btnCloseInfo" type="button"></button></div>
     <div class="infoBody" id="infoBody"></div>
   </div>
 </div>
 
 <div class="overlay" id="foeOverlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="eName">
-    <div class="sheetHead"><h3 id="eName"></h3><button class="xbtn" id="btnCloseFoe" type="button"></button></div>
+    <div class="sheetHead"><h3 id="eName"></h3><button class="btn raised xbtn" id="btnCloseFoe" type="button"></button></div>
     <p class="small" id="eSub"></p>
     <p class="infoLine" id="intentText"></p>
     <p class="infoLine" id="statText"></p>
@@ -514,7 +535,7 @@ body.hand-open .handShell{z-index:26}
 
 <div class="overlay" id="ecoOverlay">
   <div class="sheet ecoSheet" role="dialog" aria-modal="true" aria-labelledby="ecoTitle">
-    <div class="sheetHead"><h2 id="ecoTitle"></h2><span class="chip gold" id="ecoGold"></span><span class="chip jade" id="ecoShards"></span><button class="xbtn" id="btnCloseEco" type="button"></button></div>
+    <div class="sheetHead"><h2 id="ecoTitle"></h2><span class="chip gold" id="ecoGold"></span><span class="chip jade" id="ecoShards"></span><button class="btn raised xbtn" id="btnCloseEco" type="button"></button></div>
     <div class="ecoTabs" id="ecoTabs">
       <button class="ecoTab" data-tab="packs" data-eco="packs" type="button"></button>
       <button class="ecoTab" data-tab="coll" data-eco="coll" type="button"></button>
@@ -533,7 +554,7 @@ body.hand-open .handShell{z-index:26}
     <h3><span id="deckTitle">我嘅牌組</span> <span class="pill jade" id="deckCount"></span></h3>
     <p class="small" id="pileText"></p>
     <div class="decklist" id="deckList"></div>
-    <button class="bigbtn" style="margin-top:10px" id="btnCloseDeck">收起</button>
+    <button class="btn primary bigbtn" style="margin-top:10px" id="btnCloseDeck">收起</button>
   </div>
 </div>
 
@@ -991,7 +1012,7 @@ function renderAll(logMsg){var e=foe(S.duel),it=intent(),t=T(),hp=Math.max(0,S.e
  var st="",sw=[];function stat(cls,sign,n,w){st+='<span class="chip '+cls+'" role="img" aria-label="'+esc(w)+'">'+gn(sign,n,14)+'</span>';sw.push(w);}
  if(S.eBlk>0)stat("blk","aegis",S.eBlk,t.block(S.eBlk));if(S.burnTurns>0)stat("atk","elem-fire",S.burn+"×"+S.burnTurns,t.burnSt(S.burn,S.burnTurns));if(S.keeperFrozen)stat("blk","slow",1,t.frozenTag);el("eStatus").innerHTML=st;
  /* the keeper's next move: its sign and its number; the sentence is one tap away */
- var ib=el("intentBox");ib.className="intent "+(it.k==="atk"||it.k==="brk"?"atk":it.k==="grd"?"grd":"sp");
+ var ib=el("intentBox");ib.className="btn intent "+(it.k==="atk"||it.k==="brk"?"atk":it.k==="grd"?"grd":"sp");
  var txt=it.k==="atk"?t.iAtk(it.v):it.k==="brk"?t.iBrk(it.v):it.k==="grd"?t.iGrd(it.v):it.k==="sum"?t.iSum(cardName(it.beast),CARDS[it.beast].atk,CARDS[it.beast].hp):(it.burn?t.iFox(it.v,it.burn):t.iSp(it.v));var notes=[];
  if(it.k==="brk")notes.push(t.intentPierce);else if((it.k==="atk"||it.k==="sp")&&playerTauntIdx()>=0)notes.push(rep(t.intentBlocked,cardName(S.pBeasts[playerTauntIdx()].id)));if(it.k==="sum"&&CARDS[it.beast].charge)notes.push(t.iChargeWarn);if(S.keeperFrozen)notes.push("❄ "+t.frozenTag);
  var face=it.k==="sum"?G("beast",22)+gn("act-fight",CARDS[it.beast].atk,16)+gn("heart",CARDS[it.beast].hp,16):it.k==="atk"?gn("act-fight",it.v,22):it.k==="brk"?gn("crit",it.v,22):it.k==="grd"?gn("aegis","+"+it.v,22):gn("act-ult",it.v,22)+(it.burn?gn("elem-fire",it.burn,18):"");
@@ -1246,7 +1267,7 @@ var TU_KEY="dawn-tester-unlock",TU_msg=null,TU_ok=false;
 function TU_applyCode(){var inp=el("tuCode");var v=inp?(inp.value||"").trim().toUpperCase():"";var e=E();if(v==="DAWN222"){try{localStorage.setItem(TU_KEY,"1");}catch(err){}TU_ok=true;TU_msg=e.redeemOk;if(typeof sfx==="function")sfx("win");}else{TU_ok=false;TU_msg=e.redeemBad;}ECO_render();}
 function TU_unlocked(){try{return localStorage.getItem(TU_KEY)==="1";}catch(e){return false;}}
 function TU_buyLabel(e,p){return TU_unlocked()?e.testBuy(p):e.buyDemo(p);}
-function TU_redeemHTML(e){var h="<h4 style='margin:14px 0 4px'>"+e.redeemT+"</h4>";if(TU_unlocked()){h+="<div class='shopItem'><span class='pill jade'>"+e.testerOn+"</span><button class='ghostbtn' id='tuClear' type='button'>"+e.clearTester+"</button></div>";}else{h+="<div style='display:flex;gap:6px;flex-wrap:wrap'><input id='tuCode' type='text' autocomplete='off' autocapitalize='characters' spellcheck='false' placeholder='"+e.redeemPh+"' style='flex:1;min-width:140px;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--paper,#fff8ea);font-size:14px'><button class='ghostbtn' id='tuApply' type='button'>"+e.redeemBtn+"</button></div>";}if(TU_msg)h+="<p class='ecoNote' id='tuMsg' style='font-weight:700;color:"+(TU_ok?"var(--jade,#2e7d5b)":"#b03a2e")+"'>"+TU_msg+"</p>";return h;}
+function TU_redeemHTML(e){var h="<h4 style='margin:14px 0 4px'>"+e.redeemT+"</h4>";if(TU_unlocked()){h+="<div class='shopItem'><span class='pill jade'>"+e.testerOn+"</span><button class='btn ghostbtn' id='tuClear' type='button'>"+e.clearTester+"</button></div>";}else{h+="<div style='display:flex;gap:6px;flex-wrap:wrap'><input id='tuCode' type='text' autocomplete='off' autocapitalize='characters' spellcheck='false' placeholder='"+e.redeemPh+"' style='flex:1;min-width:140px;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--paper,#fff8ea);font-size:14px'><button class='btn ghostbtn' id='tuApply' type='button'>"+e.redeemBtn+"</button></div>";}if(TU_msg)h+="<p class='ecoNote' id='tuMsg' style='font-weight:700;color:"+(TU_ok?"var(--jade,#2e7d5b)":"#b03a2e")+"'>"+TU_msg+"</p>";return h;}
 ECO_STR.zh.bundleT="禮包（一次性 · 展示位示範購買 · 未接真付款）";ECO_STR.zh.starterName="新手禮包";ECO_STR.zh.advancedName="進階禮包";ECO_STR.zh.onceTag="一次性 · 每人限買一次";ECO_STR.zh.boughtTag="✓ 已購買（一次性 · 唔會再賣）";
 ECO_STR.zh.buyDemo=function(p){return "示範購買 · US$"+p;};
 ECO_STR.zh.starterContents=function(g,pk,s,card){return "契金 ×"+g+"（= "+pk+" 包）＋ 玉屑 ×"+s+" ＋ 指定靈契「"+card+"」×1 — 固定內容 · 零隨機 · 購買即直入收藏";};
@@ -1300,7 +1321,7 @@ function ECO_toast(msg,face){var d=document.createElement("div");d.className="to
 function ECO_short(sign,have,need){ECO_toast(E().noPack,G("close",16)+gn(sign,have+"/"+need,18));}
 /* details on demand: a row of signs, each opens the words behind it */
 var MORE={};
-function moreSet(list){return "<div class='moreRow'>"+list.map(function(x){return "<button type='button' class='moreBtn' data-more='"+x[0]+"' aria-expanded='"+!!MORE[x[0]]+"' aria-label=\""+esc(x[2])+"\" title=\""+esc(x[2])+"\">"+G(x[1],22)+"</button>";}).join("")+"</div>"+list.map(function(x){return moreBox(x[0],x[3]);}).join("");}
+function moreSet(list){return "<div class='moreRow'>"+list.map(function(x){return "<button type='button' class='btn quiet moreBtn' data-more='"+x[0]+"' aria-expanded='"+!!MORE[x[0]]+"' aria-label=\""+esc(x[2])+"\" title=\""+esc(x[2])+"\">"+G(x[1],22)+"</button>";}).join("")+"</div>"+list.map(function(x){return moreBox(x[0],x[3]);}).join("");}
 function moreBox(k,inner){return "<div class='more' data-morebox='"+k+"'"+(MORE[k]?"":" hidden")+">"+inner+"</div>";}
 el("ecoOverlay").addEventListener("click",function(ev){var b=ev.target.closest("[data-more]"),see=ev.target.closest("[data-see],#rvArea .card");if(b){var k=b.getAttribute("data-more"),on=!MORE[k];MORE[k]=on;b.setAttribute("aria-expanded",on);var box=this.querySelector("[data-morebox='"+k+"']");if(box){box.hidden=!on;if(on)box.scrollIntoView({block:"nearest"});}}else if(see)openCardInfo(see.getAttribute("data-see")||see.getAttribute("data-card"));});
 function cardChip(id,extra){var c=CARDS[id];return "<button type='button' class='seeCard rar-"+(c.rarity||"common")+"' data-see='"+id+"' aria-label=\""+esc(cardName(id)+" · "+rarName(c.rarity||"common")+" · ⚡"+c.cost+(extra?" · "+extra:""))+"\"><span class='cost"+(c.cost===0?" free":"")+"'>"+c.cost+"</span><span class='art'>"+cardArt(id)+"<span class='elB e-"+c.elem+"'>"+G(ELEM_G[c.elem],12)+"</span></span></button>";}
@@ -1326,7 +1347,7 @@ function ECO_renderPacks(){var e=E(),p=el("ecoPacks");
  var pick="<div class='packPick'>"+ECO_TYPES.map(function(t){return "<button type='button' data-pt='"+t+"' aria-pressed='"+(ECOselType===t)+"' class='"+(ECOselType===t?"on":"")+"' aria-label=\""+esc(ECO_packName(t)+" · "+e.inv+" "+(ES.packs[t]||0))+"\"><span class='pkSign e-"+t+"'>"+G("pack",30)+(t==="gen"?"":"<span class='elB'>"+G(ELEM_G[t],13)+"</span>")+"</span><b class='num'>"+(ES.packs[t]||0)+"</b></button>";}).join("")+"</div>";
  var inv=ES.packs[ECOselType]||0;
  function act(id,cls,face,words){return "<button class='"+cls+"' id='"+id+"' type='button' aria-label=\""+esc(words)+"\">"+face+"</button>";}
- var acts="<div class='packActs'>"+act("ecoBuy","sqbtn",G("coin",18)+"<b class='num'>"+ECOCFG.packGold+"</b>",e.buyGold)+act("ecoOpen1","bigbtn"+(inv<1?" off":""),gn("pack","×1",22),e.open1+" · "+e.inv+" "+inv)+act("ecoOpen10","bigbtn"+(inv<10?" off":""),gn("pack","×10",22),e.open10)+"</div>";
+ var acts="<div class='packActs'>"+act("ecoBuy","btn accent sqbtn",G("coin",18)+"<b class='num'>"+ECOCFG.packGold+"</b>",e.buyGold)+act("ecoOpen1","btn primary bigbtn"+(inv<1?" off":""),gn("pack","×1",22),e.open1+" · "+e.inv+" "+inv)+act("ecoOpen10","btn primary bigbtn"+(inv<10?" off":""),gn("pack","×10",22),e.open10)+"</div>";
  var legR=Math.max(1,(ECOCFG.legPity+1)-(ES.pityLeg||0)),epR=Math.max(1,(ECOCFG.epicPity+1)-(ES.pityEpic||0));
  function pity(cls,n,top,r,words){return "<div class='pityLine' role='img' aria-label=\""+esc(words)+"\"><span class='rarGem "+cls+"'>"+G("star",14)+"</span><div class='pityBar "+cls+"'><i style='transform:scaleX("+Math.min(1,n/top)+")'></i></div>"+gn("pack","≤"+r,14)+"</div>";}
  var pityFace=pity("rar-legendary",ES.pityLeg||0,ECOCFG.legPity,legR,e.pityLeg(ES.pityLeg||0,legR))+pity("rar-epic",ES.pityEpic||0,ECOCFG.epicPity,epR,e.pityEpic(ES.pityEpic||0,epR));
@@ -1346,9 +1367,9 @@ function ECO_renderReveal(){var area=el("rvArea");if(!area||!RV)return;var e=E()
  var h="<div class='rvHead' role='img' aria-label=\""+esc(e.packNo(RV.idx+1,RV.packs.length)+" · "+e.flipHint)+"\">"+gn("pack",(RV.idx+1)+"/"+RV.packs.length,18)+"</div><div class='revealGrid'>";
  cards.forEach(function(cd,i){h+="<div class='pkcell' data-cell='"+i+"'>";if(i<RV.flipped){h+=cardHTML(cd.id).replace('class="card ','class="card flipped glow-'+cd.rarity+(cd.gilded?" gilded":"")+' ');}else{h+="<button class='pkcard' type='button' data-flip='1' aria-label=\""+esc(e.flipHint)+"\">"+G("geass",34)+"</button>";}h+="<div class='cap' id='cap"+i+"'>"+(i<RV.flipped?ECO_capText(cd):"")+"</div></div>";});
  h+="</div>";var foot="";
- if(RV.flipped<cards.length){foot=rb("rvAll","sqbtn wide",G("album",24),e.flipAll)+rb("rvSkip","sqbtn",G("speed",24),e.skip);}
- else if(RV.idx<RV.packs.length-1){foot=rb("rvNext","bigbtn",G("play",24),e.nextPack)+rb("rvSkip","sqbtn",G("speed",24),e.skip);}
- else{h+="<div class='rvSum' role='img' aria-label=\""+esc(e.sumLine(RV.tot.nw,RV.tot.dp,RV.tot.sh)+" · "+e.openDone)+"\">"+gn("star","+"+RV.tot.nw,18)+gn("deck","+"+RV.tot.dp,18)+G("play",12)+gn("jade","+"+RV.tot.sh,18)+"</div>";foot=rb("rvDone","bigbtn",G("check",26),e.finish);}
+ if(RV.flipped<cards.length){foot=rb("rvAll","btn accent sqbtn wide",G("album",24),e.flipAll)+rb("rvSkip","btn accent sqbtn",G("speed",24),e.skip);}
+ else if(RV.idx<RV.packs.length-1){foot=rb("rvNext","btn primary bigbtn",G("play",24),e.nextPack)+rb("rvSkip","btn accent sqbtn",G("speed",24),e.skip);}
+ else{h+="<div class='rvSum' role='img' aria-label=\""+esc(e.sumLine(RV.tot.nw,RV.tot.dp,RV.tot.sh)+" · "+e.openDone)+"\">"+gn("star","+"+RV.tot.nw,18)+gn("deck","+"+RV.tot.dp,18)+G("play",12)+gn("jade","+"+RV.tot.sh,18)+"</div>";foot=rb("rvDone","btn primary bigbtn",G("check",26),e.finish);}
  h+="<div class='packActs'>"+foot+"</div>";area.innerHTML=h;if(RV.flipped>=cards.length)area.lastChild.scrollIntoView({block:"nearest"});
  Array.prototype.forEach.call(area.querySelectorAll("[data-flip]"),function(b){b.addEventListener("click",function(){ECO_flipNext();});});
  var all=el("rvAll");if(all)all.addEventListener("click",function(){RV.flipped=cards.length;if(typeof sfx==="function")sfx("win");ECO_renderReveal();});
@@ -1375,17 +1396,17 @@ function ECO_bundlesHTML(e){ECO_load();var b=ES.bundles||{};if(ECO_advPending)MO
  /* the one word kept on a surface: real money, and a bare $ reads as HK$ in Hong Kong */
  function row(k,face,usd,name,box,got){return "<button type='button' class='bundleRow"+(got?" bought":"")+"' data-more='"+k+"' aria-expanded='"+!!MORE[k]+"' aria-label=\""+esc(name+" · "+(got?e.boughtTag:"US$"+usd))+"\">"+G("gift",28)+"<span class='bFace'>"+face+"</span><span class='bPrice' data-design-lint='skip'>"+(got?G("check",22):"US$"+usd)+"</span></button>"+moreBox(k,"<div class='bundleBox'><h4>"+name+"</h4>"+box+"</div>");}
  var once="<p class='ecoNote'>"+e.onceTag+" · "+e.displayOnly+"</p>",sp=ECO_BUNDLES.starterPriceUSD.toFixed(2),ap=ECO_BUNDLES.advancedPriceUSD.toFixed(2);
- var adv="<div class='bBody'>"+e.advancedContents(ECO_BUNDLES.advancedPacks)+"</div>"+once+(ECO_advPending?"<div class='bBody'><b>"+e.chooseLegT+"</b></div><div class='legPick'>"+ECO_pool("legendary",null).map(function(id){return "<button class='ghostbtn' data-advleg='"+id+"' type='button'>"+cardName(id)+"</button>";}).join("")+"<button class='ghostbtn' data-advcancel='1' type='button'>"+T().cancel+"</button></div>":"<button class='bigbtn' id='buyAdvanced' type='button'>"+TU_buyLabel(e,ap)+"</button>");
- return row("starter",gn("coin",ECO_BUNDLES.starterGold,16)+gn("jade",ECO_BUNDLES.starterShards,16)+gn("deck","1",16),sp,e.starterName,b.starter?"<p>"+e.boughtTag+"</p>":"<div class='bBody'>"+e.starterContents(ECO_BUNDLES.starterGold,ECO_BUNDLES.starterGold/ECOCFG.packGold,ECO_BUNDLES.starterShards,cardName(ECO_BUNDLES.starterCard))+"</div><p class='ecoNote'>"+e.anchorLine(ECO_anchorObj())+"</p>"+once+"<button class='bigbtn' id='buyStarter' type='button'>"+TU_buyLabel(e,sp)+"</button>",b.starter)
+ var adv="<div class='bBody'>"+e.advancedContents(ECO_BUNDLES.advancedPacks)+"</div>"+once+(ECO_advPending?"<div class='bBody'><b>"+e.chooseLegT+"</b></div><div class='legPick'>"+ECO_pool("legendary",null).map(function(id){return "<button class='btn ghostbtn' data-advleg='"+id+"' type='button'>"+cardName(id)+"</button>";}).join("")+"<button class='btn ghostbtn' data-advcancel='1' type='button'>"+T().cancel+"</button></div>":"<button class='btn primary bigbtn' id='buyAdvanced' type='button'>"+TU_buyLabel(e,ap)+"</button>");
+ return row("starter",gn("coin",ECO_BUNDLES.starterGold,16)+gn("jade",ECO_BUNDLES.starterShards,16)+gn("deck","1",16),sp,e.starterName,b.starter?"<p>"+e.boughtTag+"</p>":"<div class='bBody'>"+e.starterContents(ECO_BUNDLES.starterGold,ECO_BUNDLES.starterGold/ECOCFG.packGold,ECO_BUNDLES.starterShards,cardName(ECO_BUNDLES.starterCard))+"</div><p class='ecoNote'>"+e.anchorLine(ECO_anchorObj())+"</p>"+once+"<button class='btn primary bigbtn' id='buyStarter' type='button'>"+TU_buyLabel(e,sp)+"</button>",b.starter)
   +row("advanced",gn("pack","×"+ECO_BUNDLES.advancedPacks,16)+"<span class='rarGem rar-legendary'>"+G("star",14)+"</span>",ap,e.advancedName,b.advanced?"<p>"+e.boughtTag+"</p>":adv,b.advanced)
   +(ECO_bundleMsg?"<div class='sr' role='status'>"+ECO_bundleMsg+"</div>":"");}
 function ECO_buyStarter(){ECO_load();ES.bundles=ES.bundles||{};if(ES.bundles.starter)return;AN_packIntent("starter_pack");var e=E();ES.gold+=ECO_BUNDLES.starterGold;ES.shards+=ECO_BUNDLES.starterShards;var g=ECO_grantCard(ECO_BUNDLES.starterCard);ES.bundles.starter=true;ECO_save();ECO_updateWallet();ECO_bundleMsg=e.starterResult(ECO_BUNDLES.starterGold,ECO_BUNDLES.starterShards,cardName(ECO_BUNDLES.starterCard),g.added?e.cardInColl:e.cardDupNote(g.shards));ECO_toast(ECO_bundleMsg,G("check",18)+gn("coin","+"+ECO_BUNDLES.starterGold,18)+gn("jade","+"+(ECO_BUNDLES.starterShards+g.shards),18)+(g.added?gn("deck","+1",18):""));if(typeof sfx==="function")sfx("win");ECO_render();}
 function ECO_buyAdvanced(legId){ECO_load();ES.bundles=ES.bundles||{};if(ES.bundles.advanced)return;AN_packIntent("season_pack");var e=E();ES.packs[ECO_BUNDLES.advancedType]=(ES.packs[ECO_BUNDLES.advancedType]||0)+ECO_BUNDLES.advancedPacks;var g=ECO_grantCard(legId);ES.bundles.advanced=true;ECO_advPending=false;ECO_save();ECO_updateWallet();ECO_bundleMsg=e.advResult(ECO_BUNDLES.advancedPacks,cardName(legId),g.added?e.cardInColl:e.cardDupNote(g.shards));ECO_toast(ECO_bundleMsg,G("check",18)+gn("pack","+"+ECO_BUNDLES.advancedPacks,18)+(g.added?gn("deck","+1",18):gn("jade","+"+g.shards,18)));if(typeof sfx==="function")sfx("win");ECO_render();}
 function ECO_renderShop(){var e=E(),p=el("ecoShop");if(TU_msg)MORE.redeem=true;var h=ECO_bundlesHTML(e);
  function item(face,words,btn){return "<div class='shopItem'><span class='itFace' role='img' aria-label=\""+esc(words)+"\">"+face+"</span>"+btn+"</div>";}
- ECO_TYPES.forEach(function(t){var n=ES.packs[t]||0;h+=item("<span class='pkSign e-"+t+"'>"+G("pack",30)+(t==="gen"?"":"<span class='elB'>"+G(ELEM_G[t],13)+"</span>")+"</span><b class='num'>"+n+"</b>",ECO_packName(t)+" · "+e.inv+" "+n,"<button class='pr' data-buy='"+t+"' type='button' aria-label=\""+esc(e.buyBtn+" "+ECO_packName(t)+" · "+ECOCFG.packGold+" "+e.gold)+"\">"+gn("coin",ECOCFG.packGold,18)+"</button>");});
+ ECO_TYPES.forEach(function(t){var n=ES.packs[t]||0;h+=item("<span class='pkSign e-"+t+"'>"+G("pack",30)+(t==="gen"?"":"<span class='elB'>"+G(ELEM_G[t],13)+"</span>")+"</span><b class='num'>"+n+"</b>",ECO_packName(t)+" · "+e.inv+" "+n,"<button class='btn accent pr' data-buy='"+t+"' type='button' aria-label=\""+esc(e.buyBtn+" "+ECO_packName(t)+" · "+ECOCFG.packGold+" "+e.gold)+"\">"+gn("coin",ECOCFG.packGold,18)+"</button>");});
  var Q={q_firstpack:["pack",ES.totalPacks||0,1],q_open10:["pack",ES.totalPacks||0,10],q_craft1:["jade",ES.crafted||0,1],q_wins3:["trophy",ES.wins||0,3]};
- ECO_QUESTS.forEach(function(q){var done=q.test(ES),got=!!ES.quests[q.id],x=Q[q.id];h+=item(G("stage",22)+gn(x[0],Math.min(x[1],x[2])+"/"+x[2],20)+(got?G("check",18):""),e.questT+" · "+e[q.id],"<button class='pr"+(done&&!got?" ready":"")+"' data-quest='"+q.id+"' type='button' aria-label=\""+esc((got?e.claimed:e.claim)+" · "+q.reward+" "+e.gold)+"\" "+((done&&!got)?"":"disabled")+">"+gn("coin","+"+q.reward,18)+"</button>");});
+ ECO_QUESTS.forEach(function(q){var done=q.test(ES),got=!!ES.quests[q.id],x=Q[q.id];h+=item(G("stage",22)+gn(x[0],Math.min(x[1],x[2])+"/"+x[2],20)+(got?G("check",18):""),e.questT+" · "+e[q.id],"<button class='btn accent pr"+(done&&!got?" ready":"")+"' data-quest='"+q.id+"' type='button' aria-label=\""+esc((got?e.claimed:e.claim)+" · "+q.reward+" "+e.gold)+"\" "+((done&&!got)?"":"disabled")+">"+gn("coin","+"+q.reward,18)+"</button>");});
  var cash=[["1 "+e.genPack+" · 🪙100","US$"+ECO_BUNDLES.packUSD.toFixed(2)],["10 · 🪙1,000","US$12.99"],["50 · 🪙5,000","US$49.99"],["Monthly: 500 now + 60/day ×30","US$4.99"]];
  var cashH="<h4>"+e.cashT+"</h4><table>"+cash.map(function(ci){return "<tr><td>"+ci[0]+"</td><td>"+ci[1]+" · "+e.displayOnly+"</td></tr>";}).join("")+"</table><p class='ecoNote'>"+e.cashNote+"</p>";
  h+=moreSet([["earn","info",e.earnT,"<h4>"+e.goldShopT+"</h4><h4>"+e.earnT+"</h4><table>"+e.earnRows+"</table><h4>"+e.pveT+"</h4><table>"+e.pveRows+"</table>"],["cash","shop",e.cashT,cashH],["redeem","redeem",e.redeemT,TU_redeemHTML(e)]]);p.innerHTML=h;
@@ -1408,7 +1429,7 @@ function ECO_renderDeck(){var e=E(),p=el("ecoDeck");var deck=ECO_workDeck();var 
  var bestElem=null,bestN=-1;for(var em in elemMiss){if(elemMiss[em]>bestN){bestN=elemMiss[em];bestElem=em;}}
  dg+="<div class='diagBox'><b>"+e.diagT+"</b><br>"+(miss.length?e.diagMiss(missCopies,missShards,ECO_packName(bestElem||"gen")):e.diagOk);
  miss.forEach(function(m){dg+="<br>· "+e.missLine(cardName(m.id),m.mc,m.cost,ECO_packName(CARDS[m.id].elem));});
- dg+="</div><p><b>"+e.deckSize(deck.length,ok)+"</b></p><p class='ecoNote'>"+e.deckSaved+"</p><button class='ghostbtn' id='deckReset' type='button'>"+G("retry",16)+" "+e.resetDeck+"</button>";
+ dg+="</div><p><b>"+e.deckSize(deck.length,ok)+"</b></p><p class='ecoNote'>"+e.deckSaved+"</p><button class='btn ghostbtn' id='deckReset' type='button'>"+G("retry",16)+" "+e.resetDeck+"</button>";
  h+=moreSet([["diag","info",e.diagT,dg],["spec","data",T().specTitle,spectrumHTML(specClosestKey(deck))]]);
  var ids=Object.keys(CARDS).sort(function(a,b){return (counts[b]||0)-(counts[a]||0)||CARDS[a].cost-CARDS[b].cost;});
  ids.forEach(function(id){var c=CARDS[id],r=c.rarity||"common",cap=ECO_capOf(r),own=ES.col[id]||0,ind=counts[id]||0;

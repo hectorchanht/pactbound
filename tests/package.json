@@ -3,18 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node indexing.test.mjs && node focus-lock.mjs && node icon-law.mjs",
+    "test": "node indexing.test.mjs && node focus-lock.mjs && node icon-law.mjs && node buttons.mjs",
     "test:indexing": "node indexing.test.mjs",
     "test:screen-first": "node screen-first.mjs",
     "test:core": "node core-logic.mjs",
-    "test:all": "node indexing.test.mjs && node focus-lock.mjs && node screen-first.mjs && node core-logic.mjs && node run-flow.mjs && node combat-turns.mjs && node draw-copy.mjs && node analytics.mjs && node preview-deck.mjs && node hand-reward.mjs && node shop-text.mjs && node icon-law.mjs",
+    "test:all": "node indexing.test.mjs && node focus-lock.mjs && node screen-first.mjs && node core-logic.mjs && node run-flow.mjs && node combat-turns.mjs && node draw-copy.mjs && node analytics.mjs && node preview-deck.mjs && node hand-reward.mjs && node shop-text.mjs && node icon-law.mjs && node buttons.mjs",
     "test:flow": "node run-flow.mjs",
     "test:combat": "node combat-turns.mjs",
     "test:analytics": "node analytics.mjs",
     "test:preview": "node preview-deck.mjs",
     "test:hand": "node hand-reward.mjs",
     "test:shop": "node shop-text.mjs",
-    "test:icons": "node icon-law.mjs"
+    "test:icons": "node icon-law.mjs",
+    "test:buttons": "node buttons.mjs"
   },
   "devDependencies": {
     "playwright": "^1.57.0"
