@@ -504,7 +504,7 @@ body.hand-open .handShell{z-index:26}
   </div>
 </div>
 
-<div class="overlay" id="discoverOverlay">
+<div class="overlay" id="discoverOverlay" data-must-answer="the card is already paid, leaving would lose the pick">
   <div class="sheet">
     <h3 id="discoverTitle">擇契 · 三選一</h3>
     <p class="small" id="discoverText" style="line-height:1.6"></p>
@@ -1144,16 +1144,19 @@ el("btnHome").addEventListener("click",function(){S=null;show("scr-start");});
 el("btnInfo").addEventListener("click",campInfo);
 el("coachBar").addEventListener("click",openFoe);el("intentBox").addEventListener("click",openFoe);
 el("btnEndInfo").addEventListener("click",function(){var p=el("endText");p.hidden=!p.hidden;this.setAttribute("aria-expanded",p.hidden?"false":"true");});
-[["infoOverlay","btnCloseInfo"],["foeOverlay","btnCloseFoe"]].forEach(function(x){var o=el(x[0]);el(x[1]).addEventListener("click",function(){o.classList.remove("on");});o.addEventListener("click",function(e){if(e.target===o)o.classList.remove("on");});});
+[["infoOverlay","btnCloseInfo"],["foeOverlay","btnCloseFoe"]].forEach(function(x){var o=el(x[0]);el(x[1]).addEventListener("click",function(){o.classList.remove("on");});});
+/* a press outside a sheet presses that sheet's close button (conv-679). It must start and end on the backdrop: a drag across the edge also clicks the backdrop. A new overlay goes in this list, or says data-must-answer. */
+var OVERLAY_CLOSE={infoOverlay:"btnCloseInfo",foeOverlay:"btnCloseFoe",cardOverlay:"btnCloseDetail",deckOverlay:"btnCloseDeck",ecoOverlay:"btnCloseEco"},pressedOn=null,releasedOn=null;
+document.addEventListener("pointerdown",function(e){pressedOn=e.target;releasedOn=null;},true);
+document.addEventListener("pointerup",function(e){releasedOn=e.target;},true);
+document.addEventListener("click",function(e){var b=e.target===pressedOn&&e.target===releasedOn&&OVERLAY_CLOSE[e.target.id];if(b)el(b).click();});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;["cardOverlay","infoOverlay","foeOverlay","deckOverlay"].some(function(id){var o=el(id);if(!o.classList.contains("on"))return false;o.classList.remove("on");return true;});});
 el("btnDeck").addEventListener("click",function(){if(!S)return;el("pileText").textContent=T().runPill(S.duel+1,S.deckIds.length)+" · "+T().pile(S.drawPile.length,S.discard.length);var counts={};S.deckIds.forEach(function(id){counts[id]=(counts[id]||0)+1;});el("deckCount").textContent=S.deckIds.length+T().cardsUnit;el("deckList").innerHTML=Object.keys(counts).map(function(id){var c=CARDS[id];return "<div><span><b>"+cardName(id)+"</b> <span class='small'>"+c.mon+" · ⚡"+c.cost+" · "+rarName(c.rarity||"common")+" · "+elemName(c.elem)+"</span></span><span>× "+counts[id]+"</span></div>";}).join("");el("deckOverlay").classList.add("on");});
 el("btnCloseDeck").addEventListener("click",function(){el("deckOverlay").classList.remove("on");});
 el("handBackdrop").addEventListener("click",function(){collapseHand();});
 el("btnCollapseHand").addEventListener("click",function(){collapseHand();});
 el("btnCloseDetail").addEventListener("click",function(){el("cardOverlay").classList.remove("on");});
-el("cardOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on");});
 el("btnDetailPlay").addEventListener("click",function(){var act=detailAct;detailAct=null;el("cardOverlay").classList.remove("on");if(act)act();});
-el("deckOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on");});
 /* title screen ambient jade sparks */
 (function(){var hero=document.querySelector(".hero");if(!hero)return;var cols=["#1f7a5c","#c9971c","#35a67e","#9a6b2f"];for(var i=0;i<12;i++){var s=document.createElement("span");s.className="amb";var sz=3+Math.random()*4;s.style.width=sz+"px";s.style.height=sz+"px";s.style.background=cols[i%4];s.style.left=(4+Math.random()*92)+"%";s.style.bottom=(6+Math.random()*30)+"%";s.style.animationDuration=(3.5+Math.random()*3.5)+"s";s.style.animationDelay=(Math.random()*3)+"s";hero.appendChild(s);}})();
 applyLang();
@@ -1425,7 +1428,6 @@ el("btnEcoColl").addEventListener("click",function(){ECO_open("coll");});
 el("btnEcoShop").addEventListener("click",function(){ECO_open("shop");});
 el("btnEcoDeck").addEventListener("click",function(){ECO_open("deck");});
 el("btnCloseEco").addEventListener("click",function(){AN_shopLeave();el("ecoOverlay").classList.remove("on");RV=null;});
-el("ecoOverlay").addEventListener("click",function(ev){if(ev.target===this){AN_shopLeave();this.classList.remove("on");}});
 Array.prototype.forEach.call(el("ecoTabs").querySelectorAll(".ecoTab"),function(b){b.addEventListener("click",function(){var nt=b.getAttribute("data-tab");if(nt!==ECOtab&&ECOtab==="shop")AN_shopLeave();ECOtab=nt;AN_ecoScreen(ECOtab);ECO_render();});});
 Array.prototype.forEach.call(document.querySelectorAll(".langbtn"),function(b){b.addEventListener("click",function(){setTimeout(function(){ECO_updateWallet();if(el("ecoOverlay").classList.contains("on"))ECO_render();},0);});});
 ECO_load();ECO_updateWallet();
