@@ -1,41 +1,43 @@
 # Pactbound
 
-**JadeFall series (玉降系列)** — Pactbound is one entry in the JadeFall series (series name first, game name after: `JadeFall 系列 — 千契 Pactbound`). Shared canon, core monsters/elements, art bible and pixel-fx live at series level, not in this repo.
+**[繁體中文](README.md) | [English](README.en.md)**
 
-Live site files for https://pactbound.dawnstudio.app/ — this repo is the deploy source.
+**JadeFall series（玉降系列）**：Pactbound 是 JadeFall 系列之一（系列名在前，遊戲名在後：`JadeFall 系列 — 千契 Pactbound`）。共用 canon、核心怪物／元素、art bible 及 pixel-fx 均存放於系列層級，不在本 repo。
 
-**Pipeline (since 2026-11-30, G1):** Cloudflare Pages is git-connected to this repo; every push to `main` auto-deploys. To ship a new build: export the artifact, write the files into the local dist mirror, then push with
+https://pactbound.dawnstudio.app/ 的線上網站檔案；本 repo 即 deploy 來源。
+
+**Pipeline（自 2026-11-30 起，G1）：** Cloudflare Pages 以 git 連接本 repo；每次 push 至 `main` 均自動 deploy。發佈新 build 的步驟：匯出 artifact，將檔案寫入本機 dist mirror，然後以下列指令 push：
 
     ~/workspace/venvs/deploy/bin/python ~/workspace/game-sites/gh-push-dist.py pactbound <dist-dir> "<message>"
 
-Do NOT direct-upload this project (pages-deploy-dir.py is rejected on git-connected projects).
-Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
+切勿對此項目使用 direct upload（pages-deploy-dir.py 在以 git 連接的項目上會被拒絕）。
+Baseline commit = 2026-11-30 線上網站的 byte-identical 快照。
 
-## Tests (GAME FOCUS LOCK + difficulty, 2026-12-07)
+## 測試（GAME FOCUS LOCK + 難度，2026-12-07）
 
-    cd tests && npm i && npx playwright install chromium && node focus-lock.mjs            # repo index.html
-    node tests/focus-lock.mjs --url https://pactbound.dawnstudio.app/                     # live site
+    cd tests && npm i && npx playwright install chromium && node focus-lock.mjs            # repo 內的 index.html
+    node tests/focus-lock.mjs --url https://pactbound.dawnstudio.app/                     # 線上網站
 
-Pins: (i) the shared Dawn focus-lock toggle (`https://dawnstudio.app/lib/dawn-focus-lock/v1/`) sits on the arena's top
-corner (44px hit, 22px icon) and its icon swaps on tap; (ii) while locked nothing under the arena grows, shrinks or scrolls
-mid-round (one 56px HUD bar, taller than the ⚙ so the settings lib never grows it; log, lesson and synergy sentences live in the keeper sheet);
-(iii) round start auto-locks, round end releases; (iv) 地獄契 changes keeper 🩸 ×1.6, intent numbers ×1.5, your 🩸 42→36,
-duel-1 ⚡ 4→3 (table `DIFFS` in index.html; `foe(i)` is the only reader of `ENEMIES`).
+鎖定以下行為：(i) 共用的 Dawn focus-lock toggle（`https://dawnstudio.app/lib/dawn-focus-lock/v1/`）位於 arena 頂角
+（點擊範圍 44px，icon 22px），點按時切換 icon；(ii) 鎖定期間，arena 之下的內容在回合中不會變大、縮小或捲動
+（單一 56px HUD bar，高於 ⚙，故 settings lib 不會把它撐高；log、lesson 及 synergy 句子放在 keeper sheet 內）；
+(iii) 回合開始自動鎖定，回合結束解鎖；(iv) 地獄契令 keeper 🩸 ×1.6、intent 數字 ×1.5、己方 🩸 42→36、
+duel-1 的 ⚡ 4→3（table 為 index.html 內的 `DIFFS`；`foe(i)` 是 `ENEMIES` 的唯一讀取者）。
 
-## Icon law (conv-1771, 2026-12-25)
+## Icon law（conv-1771，2026-12-25）
 
-A game surface (camp, combat, shop, packs, collection, deck, reward, end) shows **signs and numbers only**, plus one short title.
-Its words are the `aria-label` of the sign and the text of a detail view: ⓘ on camp, the keeper's intent in combat, a tap or
-long press on a card, the ⓘ / table buttons under each shop tab. A reward or discover card is read first and signed with the
-button in its detail view.
+遊戲畫面（營地、戰鬥、商店、卡包、收藏、牌組、獎勵、結局）**只顯示符號及數字**，另加一個簡短標題。
+其文字放在符號的 `aria-label` 及詳情 view 內：營地的 ⓘ、戰鬥中 keeper 的 intent、點按或
+長按卡片，以及商店各 tab 下的 ⓘ／table 按鈕。獎勵卡或 discover 卡須先閱讀，再以詳情 view 內的
+按鈕簽下。
 
-- Signs come from the shared Dawn Glyph Lib (`https://dawnstudio.app/lib/dawn-glyph/v1/`), drawn with `G(id, size)` /
-  `gn(id, number)`. A new sign goes into the lib first; no emoji as an icon, no private SVG icon.
-- Element and pack type = badge at the icon corner; rarity = frame (grey square, blue rounded, purple double, gold).
-- 契金 has one coin sign and sits at the right end of every shop row. A US$ price never carries the coin sign, so the two
-  bundles are `.bundleRow`, not `.shopItem`. "US$" is the one word kept on a surface (`data-design-lint="skip"`): it is
-  real money and a bare $ reads as HK$ in Hong Kong.
-- Use `say(id, words, html)` for anything whose face is a sign, so the words are never lost.
+- 符號來自共用的 Dawn Glyph Lib（`https://dawnstudio.app/lib/dawn-glyph/v1/`），以 `G(id, size)` /
+  `gn(id, number)` 繪製。新符號須先加入 lib；不以 emoji 作 icon，亦不設私有 SVG icon。
+- 元素及卡包類型 = icon 角上的 badge；稀有度 = 外框（灰色方框、藍色圓角、紫色雙線、金色）。
+- 契金只有一個硬幣符號，位於商店每列右端。US$ 價格絕不附硬幣符號，因此兩個
+  bundle 使用 `.bundleRow`，而非 `.shopItem`。「US$」是畫面上唯一保留的文字（`data-design-lint="skip"`）：它
+  涉及真實金錢，而單獨一個 $ 在香港會被讀作 HK$。
+- 凡以符號作外觀的元素，均使用 `say(id, words, html)`，文字便不會遺失。
 
-    node tests/icon-law.mjs        # 4 languages at 320x640; fails on the build before the law
-    node ~/agent-board/tools/design-lint/lint.js games --only pactbound   # fleet rules T33-T35 on the live game
+    node tests/icon-law.mjs        # 4 種語言，320x640；在此 law 之前的 build 上會 fail
+    node ~/agent-board/tools/design-lint/lint.js games --only pactbound   # 對線上遊戲執行全 fleet 規則 T33-T35
