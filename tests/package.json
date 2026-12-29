@@ -7,7 +7,7 @@
     "test:indexing": "node indexing.test.mjs",
     "test:screen-first": "node screen-first.mjs",
     "test:core": "node core-logic.mjs",
-    "test:all": "node indexing.test.mjs && node focus-lock.mjs && node screen-first.mjs && node core-logic.mjs && node run-flow.mjs && node combat-turns.mjs && node draw-copy.mjs && node analytics.mjs && node preview-deck.mjs && node hand-reward.mjs && node shop-text.mjs && node icon-law.mjs && node popup.test.mjs && node buttons.mjs && node publish-gate.test.mjs && node boot-coach.mjs",
+    "test:all": "node indexing.test.mjs && node focus-lock.mjs && node screen-first.mjs && node core-logic.mjs && node run-flow.mjs && node combat-turns.mjs && node draw-copy.mjs && node analytics.mjs && node preview-deck.mjs && node hand-reward.mjs && node shop-text.mjs && node icon-law.mjs && node popup.test.mjs && node buttons.mjs && node publish-gate.test.mjs && node boot-coach.mjs && node player-told.mjs",
     "test:flow": "node run-flow.mjs",
     "test:combat": "node combat-turns.mjs",
     "test:analytics": "node analytics.mjs",
@@ -18,7 +18,9 @@
     "test:popup": "node popup.test.mjs",
     "test:buttons": "node buttons.mjs",
     "test:publish": "node publish-gate.test.mjs",
-    "test:boot": "node boot-coach.mjs"
+    "test:boot": "node boot-coach.mjs",
+    "test:told": "node player-told.mjs",
+    "coverage": "node coverage.mjs"
   },
   "devDependencies": {
     "playwright": "^1.57.0"
