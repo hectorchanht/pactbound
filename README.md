@@ -45,6 +45,7 @@ duel-1 的 ⚡ 4→3（table 為 index.html 內的 `DIFFS`；`foe(i)` 是 `ENEMI
 ## 按鈕（conv-676，2026-12-26）
 
     node tests/buttons.mjs         # 另可用 --url <live>、--shots <dir>、--dump <json> 比對兩個 build
+    node tests/first-duel.mjs      # 首局只有兩步引導（出牌、收回合），第二局再教召喚與攻擊；金 = 商店，玉 = 主掣
 
 按鈕只有一個 source：index.html 內標記為 `BUTTONS` 的區塊。按鈕使用 `.btn` 加一個 variant（`primary`、`raised`、
 `solid`、`quiet`、`accent`、`danger`；keeper 下一步用 `atk` / `grd` / `sp`）。`.sqbtn`、`.bigbtn`、`.xbtn` 等

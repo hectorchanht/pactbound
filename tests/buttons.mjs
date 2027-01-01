@@ -33,7 +33,7 @@ check("(A) index.html has the marked button source", from >= 0 && to > from);
 const outside = (from >= 0 && to > from ? css.slice(0, from) + css.slice(to) : css).replace(/\/\*[\s\S]*?\*\//g, "");
 const tags = [...html.matchAll(/<button\b[^>]*>/g)].map((m) => m[0]);
 const words = (t) => ((t.match(/\bclass=(["'])([^"']*)/) || [])[2] || "").split(/\s+/).filter(Boolean);
-const LOOK = /^(btn|quiet|raised|solid|danger|accent|primary|atk|grd|sp|wide|on|off|ready)$/;
+const LOOK = /^(btn|quiet|raised|solid|danger|accent|primary|shop|atk|grd|sp|wide|on|off|ready)$/;
 const own = new Set(tags.map(words).filter((c) => c.includes("btn")).flat().concat("cornerBtn", "bigbtn", "sqbtn", "pr", "intent").filter((c) => !LOOK.test(c)));
 const ids = new Set(tags.filter((t) => words(t).includes("btn")).map((t) => (t.match(/\bid=["']([\w-]+)/) || [])[1]).filter(Boolean));
 const paint = /(^|;)\s*(background(-color|-image)?|border(-(top|right|bottom|left|color))?|box-shadow)\s*:/;

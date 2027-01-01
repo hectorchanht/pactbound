@@ -45,6 +45,7 @@ button in its detail view.
 ## Buttons (conv-676, 2026-12-26)
 
     node tests/buttons.mjs         # also --url <live> , --shots <dir>, --dump <json> to compare two builds
+    node tests/first-duel.mjs      # duel 1 coaches two steps (play a card, end the turn), duel 2 the other two; gold = shop, jade = main button
 
 One button source: the block marked `BUTTONS` in index.html. A button wears `.btn` plus a variant (`primary`, `raised`,
 `solid`, `quiet`, `accent`, `danger`; `atk` / `grd` / `sp` for the keeper's move). `.sqbtn`, `.bigbtn`, `.xbtn` and the like
