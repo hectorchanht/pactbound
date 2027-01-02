@@ -51,3 +51,7 @@ One button source: the block marked `BUTTONS` in index.html. A button wears `.bt
 `solid`, `quiet`, `accent`, `danger`; `atk` / `grd` / `sp` for the keeper's move). `.sqbtn`, `.bigbtn`, `.xbtn` and the like
 only size and place it. The test fails on button paint outside that block, on a `<button>` without `.btn` that is not a
 named game piece, and on a button with neither a fill nor a border you can see at 320px (light and dark).
+
+## Save
+
+The collection is kept in `pactbound.save` (shared Dawn Save, plus `.bak` and `.corrupt`); the old key `yuqian-save-v1` is read once and never changed. `tests/core-logic.mjs` (B) pins it: old collection kept, a damaged save recovered, blocked storage said out loud.

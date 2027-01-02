@@ -131,7 +131,7 @@ try {
     const btn = document.querySelector("#choices .card"), id = btn.dataset.card, own0 = ES.col[id] || 0, copies0 = countInDeck(S.deckIds, id);
     if (how === "skip") el("btnSkipReward").click(); else { btn.click(); r.read = el("cardOverlay").classList.contains("on") && S.deckIds.length === r.deck0; el("btnDetailPlay").click(); btn.click(); el("btnDetailPlay").click(); }
     r.own = (ES.col[id] || 0) - own0; r.copies = countInDeck(S.deckIds, id) - copies0; r.deck = S.deckIds.length - r.deck0; r.duel = S.duel; r.over = S.over; r.battle = el("scr-battle").classList.contains("on");
-    r.saved = (JSON.parse(localStorage.getItem(ECO_KEY)).col[id] || 0) - own0; r.inPlay = S.hand.length + S.drawPile.length === S.deckIds.length; setLang("zh"); return r;
+    r.saved = (JSON.parse(localStorage.getItem(ECO_KEY)).data.col[id] || 0) - own0; r.inPlay = S.hand.length + S.drawPile.length === S.deckIds.length; setLang("zh"); return r;
   }, how);
   const rp = await reward("pick"), rl = await reward("lang"), rs = await reward("skip"), ra = await reward("skipAnim");
   const one = (r) => r.read !== false && r.on && r.deck === 1 && r.copies === 1 && r.own === 1 && r.saved === 1 && r.duel === 1 && !r.over && r.battle && r.inPlay;

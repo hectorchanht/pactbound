@@ -45,7 +45,7 @@ page.on("pageerror", (e) => errors.push(String(e)));
 try {
   await page.goto(url, { waitUntil: "load" });
 
-  await page.evaluate(() => { window.__saved = () => JSON.parse(localStorage.getItem(ECO_KEY)); window.__reset = (o) => { S = null; ES = Object.assign(ECO_defaultSave(), o || {}); ECO_save(); }; });
+  await page.evaluate(() => { window.__saved = () => JSON.parse(localStorage.getItem(ECO_KEY)).data; window.__reset = (o) => { S = null; ES = Object.assign(ECO_defaultSave(), o || {}); ECO_save(); }; });
 
   // ================= (W) collection: craft =================
   const c = await page.evaluate(() => {

@@ -232,7 +232,7 @@ try {
   const buyBtn = 'button[data-buy="gen"]';
   const shop1 = await page.evaluate(() => { ES.gold = 150; ES.packs.gen = 0; ECO_render(); return { gold: ES.gold }; });
   await page.click(buyBtn); await wait(150);
-  const afterBuy = await page.evaluate(() => ({ gold: ES.gold, gen: ES.packs.gen, saved: JSON.parse(localStorage.getItem(ECO_KEY)).packs.gen }));
+  const afterBuy = await page.evaluate(() => ({ gold: ES.gold, gen: ES.packs.gen, saved: JSON.parse(localStorage.getItem(ECO_KEY)).data.packs.gen }));
   await page.click(buyBtn); await wait(150);
   const afterShort = await page.evaluate(() => ({ gold: ES.gold, gen: ES.packs.gen }));
   check("(H) gold pack buy: 100 gold → +1 pack, saved", shop1.gold === 150 && afterBuy.gold === 50 && afterBuy.gen === 1 && afterBuy.saved === 1, JSON.stringify(afterBuy));
@@ -257,7 +257,7 @@ try {
     const leg = ECO_pool("legendary", null)[0]; ES.col[leg] = 0; const p0 = ES.packs.gen || 0;
     ECO_buyAdvanced(leg); const a1 = { packs: ES.packs.gen - p0, leg: ES.col[leg] };
     ECO_buyAdvanced(leg); const a2 = { packs: ES.packs.gen - p0, leg: ES.col[leg], shards: ES.shards };
-    const saved = JSON.parse(localStorage.getItem(ECO_KEY)).bundles;
+    const saved = JSON.parse(localStorage.getItem(ECO_KEY)).data.bundles;
     return { s1, s2, a1, a2, saved, cfg: ECO_BUNDLES };
   });
   check("(H) starter bundle grants gold + 玉屑 + its card once; a second buy grants nothing",
@@ -268,7 +268,7 @@ try {
   const reveal = await page.evaluate(() => {
     ECOselType = "gen"; ES.packs.gen = 3; const t0 = ES.totalPacks;
     ECO_startReveal(10); const ten = { packs: ES.packs.gen, total: ES.totalPacks - t0 };
-    ECO_startReveal(1); const one = { packs: ES.packs.gen, total: ES.totalPacks - t0, saved: JSON.parse(localStorage.getItem(ECO_KEY)).packs.gen };
+    ECO_startReveal(1); const one = { packs: ES.packs.gen, total: ES.totalPacks - t0, saved: JSON.parse(localStorage.getItem(ECO_KEY)).data.packs.gen };
     return { ten, one };
   });
   check("(H) opening 10 with 3 packs is refused (inventory untouched)", reveal.ten.packs === 3 && reveal.ten.total === 0, JSON.stringify(reveal.ten));

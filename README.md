@@ -51,3 +51,7 @@ duel-1 的 ⚡ 4→3（table 為 index.html 內的 `DIFFS`；`foe(i)` 是 `ENEMI
 `solid`、`quiet`、`accent`、`danger`；keeper 下一步用 `atk` / `grd` / `sp`）。`.sqbtn`、`.bigbtn`、`.xbtn` 等
 只負責大小及位置。以下情況 test 會 fail：在區塊以外為按鈕上色；`<button>` 沒有 `.btn` 而又不是已列名的遊戲元件；
 按鈕在 320px 下（淺色及深色）既無可見底色亦無可見邊框。
+
+## 存檔
+
+收藏存於 `pactbound.save`（共用 Dawn Save，另有 `.bak` 及 `.corrupt`）；舊鍵 `yuqian-save-v1` 只讀一次，不改動。`tests/core-logic.mjs` (B) 守住：舊收藏保留、壞檔有備份、儲存被封會告知玩家。

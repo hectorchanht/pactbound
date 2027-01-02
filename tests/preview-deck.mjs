@@ -126,7 +126,7 @@ try {
     el("rvAll").click(); o.all = [face(), back()]; o.done1 = !!el("rvDone"); ECO_flipNext(); o.over = RV.flipped; el("rvDone").click(); o.closed = RV === null;
     ECO_startReveal(10); el("rvAll").click(); el("rvNext").click(); o.next = [RV.idx, face()]; el("rvSkip").click(); o.skip = [RV.idx, face(), !!el("rvDone")];
     const all = RV.packs.flatMap((p) => p.cards); o.tot = { ...RV.tot }; o.want = { nw: all.filter((c) => !c.excess && c.isNew).length, dp: all.filter((c) => c.excess).length, sh: all.reduce((a, c) => a + (c.excess ? c.sh : 0), 0) };
-    o.saved = JSON.parse(localStorage.getItem(ECO_KEY)).packs.gen; el("rvDone").click(); return o;
+    o.saved = JSON.parse(localStorage.getItem(ECO_KEY)).data.packs.gen; el("rvDone").click(); return o;
   });
   check("(Q) five cards start face down, lowest rarity first", rv.start.join() === "0,5" && rv.sorted, JSON.stringify(rv));
   check("(Q) flip one, flip all, then finish; an extra flip does nothing", rv.one.join() === "1,4" && rv.all.join() === "5,0" && rv.done1 && rv.over === 5 && rv.closed, JSON.stringify(rv));
@@ -135,7 +135,7 @@ try {
 
   // ================= (R) deck builder =================
   const dk = await page.evaluate(() => {
-    const o = {}, btn = (k, id) => document.querySelector(`#ecoDeck [data-${k}="${id}"]`), saved = () => JSON.parse(localStorage.getItem(ECO_KEY)).deck, cnt = (d, id) => d.filter((x) => x === id).length;
+    const o = {}, btn = (k, id) => document.querySelector(`#ecoDeck [data-${k}="${id}"]`), saved = () => JSON.parse(localStorage.getItem(ECO_KEY)).data.deck, cnt = (d, id) => d.filter((x) => x === id).length;
     localStorage.removeItem("pactbound-an-ms-v1"); ES = ECO_defaultSave(); ECO_save(); ECO_open("deck");
     const base = startDeck(), ids = Object.keys(CARDS), extra = ids.find((id) => !base.includes(id) && CARDS[id].rarity !== "legendary"), leg = ids.find((id) => CARDS[id].rarity === "legendary" && !base.includes(id));
     o.unowned = btn("inc", extra).disabled; btn("inc", extra).click(); o.unownedDeck = ES.deck;

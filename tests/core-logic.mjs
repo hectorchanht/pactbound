@@ -173,12 +173,16 @@ try {
   // ================= (B) save file =================
   const save = await page.evaluate(() => {
     const out = {};
-    localStorage.setItem(ECO_KEY, "{not json"); ES = null; const s1 = ECO_load();
-    out.corrupt = { v: s1.v, gold: s1.gold, gen: s1.packs.gen, owned: Object.keys(s1.col).length, saved: !!JSON.parse(localStorage.getItem(ECO_KEY)) };
-    localStorage.setItem(ECO_KEY, JSON.stringify({ v: 1, col: { [startDeck()[0]]: 1 }, shards: 5, gold: 77, packs: { gen: 1 } })); ES = null; const s2 = ECO_load();
+    const OLD = "yuqian-save-v1", clear = () => { localStorage.clear(); ES = null; };
+    clear(); localStorage.setItem(ECO_KEY, "{not json"); const s1 = ECO_load();
+    out.corrupt = { text: localStorage.getItem(ECO_KEY + ".corrupt"), gold: s1.gold, gen: s1.packs.gen, owned: Object.keys(s1.col).length, saved: !!JSON.parse(localStorage.getItem(ECO_KEY)) };
+    const first = JSON.stringify({ v: 1, col: { [startDeck()[0]]: 1 }, shards: 5, gold: 77, packs: { gen: 1 } });
+    clear(); localStorage.setItem(ECO_KEY, JSON.stringify({ v: 1, data: { ...JSON.parse(first), v: undefined } })); const s2 = ECO_load();
     out.migrate = { gold: s2.gold, gild: s2.gild, bundles: s2.bundles, fire: s2.packs.fire, metal: s2.packs.metal };
-    localStorage.setItem(ECO_KEY, JSON.stringify({ v: 2, col: {}, gold: 99999 })); ES = null; const s3 = ECO_load();
-    out.wrongVer = s3.gold;
+    ECO_save(); ES.gold = 78; ECO_save(); localStorage.setItem(ECO_KEY, "{broken"); ES = null; out.backup = ECO_load().gold;
+    clear(); localStorage.setItem(OLD, first); const s4 = { ...ECO_load() }; ES.gold = 90; ECO_save(); ES = null; out.old = { gold: s4.gold, cards: Object.keys(s4.col).length, newer: ECO_load().gold, kept: localStorage.getItem(OLD) === first };
+    const v2 = JSON.stringify({ v: 2, col: {}, gold: 99999 }); clear(); localStorage.setItem(OLD, v2); const s3 = ECO_load();
+    out.wrongVer = s3.gold; out.wrongKept = localStorage.getItem(OLD) === v2; clear();
     // deck validation against the default save
     ES = ECO_defaultSave(); const sd = startDeck();
     out.deck = {
@@ -196,11 +200,16 @@ try {
     ECO_onRewardPick(cid); out.rewardCap = { owned: ES.col[cid], shards: ES.shards - sh0, disen: ECOCFG.disen.common };
     return out;
   });
-  check("(B) corrupt save → fresh save (v1, 200 gold, 3 general packs, start deck owned) written back",
-    save.corrupt.v === 1 && save.corrupt.gold === 200 && save.corrupt.gen === 3 && save.corrupt.owned > 0 && save.corrupt.saved, JSON.stringify(save.corrupt));
+  check("(B) corrupt save → fresh save (200 gold, 3 general packs, start deck owned) written back",
+    save.corrupt.text === "{not json" && save.corrupt.gold === 200 && save.corrupt.gen === 3 && save.corrupt.owned > 0 && save.corrupt.saved, JSON.stringify(save.corrupt));
   check("(B) an old save keeps its gold and gains gild / bundles / every pack type",
     save.migrate.gold === 77 && save.migrate.gild && typeof save.migrate.gild === "object" && save.migrate.bundles && save.migrate.bundles.starter === false && save.migrate.fire === 0 && save.migrate.metal === 0, JSON.stringify(save.migrate));
-  check("(B) a save of an unknown version is not trusted", save.wrongVer === 200, save.wrongVer);
+  check("(B) an old save of an unknown version is not trusted, and not deleted", save.wrongVer === 200 && save.wrongKept, save.wrongVer);
+  check("(B) a damaged save comes back from its backup", save.backup === 77, save.backup);
+  check("(B) the save of the old build moves over, its key unchanged; later the newer save wins", save.old.gold === 77 && save.old.cards === 1 && save.old.newer === 90 && save.old.kept, JSON.stringify(save.old));
+  const told = async (init, want) => { const p = await ctx.newPage(); await p.addInitScript(init); await p.goto(url, { waitUntil: "load" }); const text = await p.evaluate(() => [...document.querySelectorAll(".toast")].map((t) => t.textContent).join()); await p.close(); return want.test(text) || text; };
+  const blocked = await told(() => { for (const k of ["getItem", "setItem"]) Storage.prototype[k] = () => { throw new Error("blocked"); }; }, /儲唔到/);
+  check("(B) blocked storage: the player is told", blocked === true, blocked);
   check("(B) deck rules: start deck valid; <12, >24, unknown, unowned, none all refused",
     save.deck.start && !save.deck.short && !save.deck.none && !save.deck.long && !save.deck.unknown && !save.deck.unowned, JSON.stringify(save.deck));
   check("(B) an invalid saved deck falls back to the start deck", save.runDeckFallback);

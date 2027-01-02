@@ -565,6 +565,8 @@ body.hand-open .handShell{z-index:26}
 <script src="https://dawnstudio.app/lib/dawn-focus-lock/v1/dawn-focus-lock.js"></script>
 <!-- every sign on a game surface comes from the shared Dawn Glyph Lib (icon law, conv-1771): never draw one here -->
 <script src="https://dawnstudio.app/lib/dawn-glyph/v1/dawn-glyph.js"></script>
+<!-- Dawn Save: the shared versioned device save -->
+<script src="https://dawnstudio.app/lib/dawn-save/v1/dawn-save.js"></script>
 <script>
 "use strict";
 /* ================= I18N ================= */
@@ -1315,18 +1317,26 @@ ECO_STR.ko.starterResult=function(g,s,card,note){return "지급: 계금 +"+g+" �
 ECO_STR.ko.advResult=function(pk,card,note){return "지급: 일반 팩 +"+pk+" · \""+card+"\" +1 "+note;};
 ECO_STR.ko.anchorLine=function(o){return "가치 앵커 (표시 = 계산): 계금 US$"+o.goldVal+" ("+o.gold+" ÷ 팩당 계금 "+o.packGold+" × 팩당 US$"+o.packUSD+") + 옥설 US$"+o.shardVal+" (옥설 "+o.shards+" = 영계 합성가 "+o.craftRare+", 팩당 US$"+o.packUSD+"로 환산) + 지정 영계 US$"+o.cardVal+" (합성가 옥설 "+o.craftRare+", 같은 환산) = 합계 US$"+o.total+", 가격 US$"+o.price+"의 약 "+o.mult+"배";};
 /* ================= ECO: SAVE (versioned · preserves existing progress) ================= */
-var ECO_KEY="yuqian-save-v1";
+/* The collection lives in the shared Dawn Save (key "pactbound.save"). The save before 2027-01-01, "yuqian-save-v1", is read once and left untouched. */
+var ECO_KEY="pactbound.save";
+var SAVE=window.DawnSave?DawnSave.open({key:ECO_KEY,version:1,defaults:{col:{},gild:{},packs:{},shards:0,gold:0,pityLeg:0,pityEpic:0,totalPacks:0,everLeg:false,tenPromise:false,clears:{},wins:0,crafted:0,quests:{},deck:null,bundles:{starter:false,advanced:false}},
+ legacy:function(get){var d=JSON.parse(get("yuqian-save-v1"));if(d&&d.v!==1)throw new Error("unknown save version");if(d)delete d.v;return d;},
+ onStatus:function(){setTimeout(saveNotice,0);}})
+ :{reload:function(){return {col:{}};},update:function(){return false;},status:function(){return "unsaved";}};
+var SAVE_LOST={zh:"存檔功能載入唔到，閂咗頁進度就冇。",en:"Saving did not load. Your progress is lost when you close the page.",ja:"保存機能を読み込めません。ページを閉じると進行は消えます。",ko:"저장 기능을 불러오지 못했습니다. 페이지를 닫으면 진행이 사라집니다."};
+function saveNotice(){var st=SAVE.status();if(st!=="ok")ECO_toast((window.DawnSave?DawnSave.TEXT[st]:SAVE_LOST)[LANG],"",6000);}
 var ES=null,ECOselType="gen",ECOtab="packs",RV=null;
 var ECO_TYPES=["gen","fire","water","wood","earth","metal"];
 var ECO_DUEL_GOLD=[[600,100],[900,150],[1300,250]];
 var ECO_QUESTS=[{id:"q_firstpack",reward:200,test:function(s){return s.totalPacks>=1;}},{id:"q_open10",reward:500,test:function(s){return s.totalPacks>=10;}},{id:"q_craft1",reward:300,test:function(s){return (s.crafted||0)>=1;}},{id:"q_wins3",reward:500,test:function(s){return (s.wins||0)>=3;}}];
-function ECO_defaultSave(){var s={v:1,col:{},gild:{},shards:0,gold:200,packs:{gen:3},pityLeg:0,pityEpic:0,totalPacks:0,everLeg:false,tenPromise:false,clears:{},wins:0,crafted:0,quests:{},deck:null,bundles:{starter:false,advanced:false}};startDeck().forEach(function(id){s.col[id]=(s.col[id]||0)+1;});ECO_TYPES.forEach(function(t){if(s.packs[t]==null)s.packs[t]=0;});return s;}
-function ECO_load(){if(ES)return ES;try{var raw=localStorage.getItem(ECO_KEY);if(raw){var s=JSON.parse(raw);if(s&&s.v===1&&s.col){ES=s;ECO_TYPES.forEach(function(t){if(ES.packs[t]==null)ES.packs[t]=0;});if(ES.gild==null)ES.gild={};if(ES.bundles==null)ES.bundles={starter:false,advanced:false};return ES;}}}catch(e){}ES=ECO_defaultSave();ECO_save();return ES;}
-function ECO_save(){try{localStorage.setItem(ECO_KEY,JSON.stringify(ES));}catch(e){}if(typeof AN_checkSave==="function")AN_checkSave();}
+function ECO_defaultSave(){var s={col:{},gild:{},shards:0,gold:200,packs:{gen:3},pityLeg:0,pityEpic:0,totalPacks:0,everLeg:false,tenPromise:false,clears:{},wins:0,crafted:0,quests:{},deck:null,bundles:{starter:false,advanced:false}};startDeck().forEach(function(id){s.col[id]=(s.col[id]||0)+1;});ECO_TYPES.forEach(function(t){if(s.packs[t]==null)s.packs[t]=0;});return s;}
+/* ES is the game's working copy; an empty collection = a new player */
+function ECO_load(){if(ES)return ES;var d=SAVE.reload();if(Object.keys(d.col).length){ES=JSON.parse(JSON.stringify(d));ECO_TYPES.forEach(function(t){if(ES.packs[t]==null)ES.packs[t]=0;});return ES;}ES=ECO_defaultSave();ECO_save();return ES;}
+function ECO_save(){var kept=SAVE.update(function(d){Object.assign(d,ES);});if(typeof AN_checkSave==="function")AN_checkSave();return kept;}
 function ECO_packName(t){var e=E();return t==="gen"?e.genPack:e.packOf(elemName(t));}
 function ECO_totalPacksInv(){var n=0;ECO_TYPES.forEach(function(t){n+=ES.packs[t]||0;});return n;}
 function ECO_updateWallet(){ECO_load();var e=E(),n=ECO_totalPacksInv();labelSigns();say("wGold",ES.gold+" "+e.gold,gn("coin",ES.gold,18));say("wShards",ES.shards+" "+e.shards,gn("jade",ES.shards,18));say("wPacks",U().pack+" "+n,gn("pack",n,18));say("ecoGold",ES.gold+" "+e.gold,gn("coin",ES.gold,16));say("ecoShards",ES.shards+" "+e.shards,gn("jade",ES.shards,16));["wGold","wShards","wPacks","ecoGold","ecoShards"].forEach(function(id){el(id).setAttribute("role","img");});el("ecoTitle").textContent={packs:e.tabPacks,coll:e.tabColl,shop:e.tabShop,deck:e.tabDeck}[ECOtab];}
-function ECO_toast(msg,face){var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.innerHTML=face?'<span aria-hidden="true">'+face+'</span><span class="sr">'+esc(msg)+'</span>':esc(msg);document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
+function ECO_toast(msg,face,ms){var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.innerHTML=face?'<span aria-hidden="true">'+face+'</span><span class="sr">'+esc(msg)+'</span>':esc(msg);document.body.appendChild(d);setTimeout(function(){d.remove();},ms||2600);}
 /* short of gold or packs: what you have / what it takes */
 function ECO_short(sign,have,need){ECO_toast(E().noPack,G("close",16)+gn(sign,have+"/"+need,18));}
 /* details on demand: a row of signs, each opens the words behind it */
@@ -1458,7 +1468,7 @@ el("btnEcoDeck").addEventListener("click",function(){ECO_open("deck");});
 el("btnCloseEco").addEventListener("click",function(){AN_shopLeave();el("ecoOverlay").classList.remove("on");RV=null;});
 Array.prototype.forEach.call(el("ecoTabs").querySelectorAll(".ecoTab"),function(b){b.addEventListener("click",function(){var nt=b.getAttribute("data-tab");if(nt!==ECOtab&&ECOtab==="shop")AN_shopLeave();ECOtab=nt;AN_ecoScreen(ECOtab);ECO_render();});});
 Array.prototype.forEach.call(document.querySelectorAll(".langbtn"),function(b){b.addEventListener("click",function(){setTimeout(function(){ECO_updateWallet();if(el("ecoOverlay").classList.contains("on"))ECO_render();},0);});});
-ECO_load();ECO_updateWallet();
+ECO_load();ECO_updateWallet();if(!window.DawnSave)saveNotice();
 </script>
 <script>
 /* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).
